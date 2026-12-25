@@ -1,0 +1,112 @@
+{
+  "tables": [
+    {
+      "name": "raw_orders",
+      "layer": "bronze",
+      "owner": "commerce-ing",
+      "upstream": [],
+      "shuffle_multiplier": 1.0,
+      "compute_rate_per_gb": 0.04,
+      "memory_gb_per_input_gb": 1.2,
+      "sla_minutes": null,
+      "lookback_days": 0,
+      "criticality": 2
+    },
+    {
+      "name": "raw_payments",
+      "layer": "bronze",
+      "owner": "payments-ing",
+      "upstream": [],
+      "shuffle_multiplier": 1.0,
+      "compute_rate_per_gb": 0.04,
+      "memory_gb_per_input_gb": 1.2,
+      "sla_minutes": null,
+      "lookback_days": 0,
+      "criticality": 3
+    },
+    {
+      "name": "raw_clickstream",
+      "layer": "bronze",
+      "owner": "growth-ing",
+      "upstream": [],
+      "shuffle_multiplier": 1.0,
+      "compute_rate_per_gb": 0.03,
+      "memory_gb_per_input_gb": 1.5,
+      "sla_minutes": null,
+      "lookback_days": 0,
+      "criticality": 1
+    },
+    {
+      "name": "stg_orders",
+      "layer": "silver",
+      "owner": "analytics-eng",
+      "upstream": [
+        "raw_orders"
+      ],
+      "shuffle_multiplier": 1.35,
+      "compute_rate_per_gb": 0.08,
+      "memory_gb_per_input_gb": 2.2,
+      "sla_minutes": 45.0,
+      "lookback_days": 0,
+      "criticality": 2
+    },
+    {
+      "name": "stg_order_payments",
+      "layer": "silver",
+      "owner": "analytics-eng",
+      "upstream": [
+        "stg_orders",
+        "raw_payments"
+      ],
+      "shuffle_multiplier": 1.85,
+      "compute_rate_per_gb": 0.11,
+      "memory_gb_per_input_gb": 3.0,
+      "sla_minutes": 30.0,
+      "lookback_days": 1,
+      "criticality": 3
+    },
+    {
+      "name": "stg_sessions",
+      "layer": "silver",
+      "owner": "growth-eng",
+      "upstream": [
+        "raw_clickstream"
+      ],
+      "shuffle_multiplier": 1.6,
+      "compute_rate_per_gb": 0.09,
+      "memory_gb_per_input_gb": 2.8,
+      "sla_minutes": 60.0,
+      "lookback_days": 0,
+      "criticality": 1
+    },
+    {
+      "name": "mart_daily_revenue",
+      "layer": "gold",
+      "owner": "finance-bi",
+      "upstream": [
+        "stg_order_payments"
+      ],
+      "shuffle_multiplier": 1.4,
+      "compute_rate_per_gb": 0.12,
+      "memory_gb_per_input_gb": 2.5,
+      "sla_minutes": 20.0,
+      "lookback_days": 0,
+      "criticality": 3
+    },
+    {
+      "name": "mart_attribution",
+      "layer": "gold",
+      "owner": "growth-bi",
+      "upstream": [
+        "stg_order_payments",
+        "stg_sessions"
+      ],
+      "shuffle_multiplier": 2.1,
+      "compute_rate_per_gb": 0.14,
+      "memory_gb_per_input_gb": 3.6,
+      "sla_minutes": 25.0,
+      "lookback_days": 2,
+      "criticality": 2
+    }
+  ]
+}

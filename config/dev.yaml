@@ -1,0 +1,14 @@
+env: dev
+log_level: INFO
+
+storage:
+  bronze_path: data/bronze
+  silver_path: data/silver
+  gold_path: data/gold
+
+warehouse:
+  schema_staging: staging_dev
+  schema_marts: marts_dev
+
+quality:
+  fail_on_warning: false

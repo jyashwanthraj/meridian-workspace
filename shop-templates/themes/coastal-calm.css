@@ -1,0 +1,27 @@
+/* Theme 5: Coastal Calm — Airy Slate Blue & Warm Sand */
+:root {
+  --bg: #f4f7f9;
+  --surface: #ffffff;
+  --surface-alt: #e7eef3;
+  --text: #1b2d3b;
+  --muted: #587082;
+  --border: #d4e0e8;
+  --accent: #246a8c;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e0eef5;
+  --announcement-bg: #1b2d3b;
+  --announcement-text: #f4f7f9;
+  --badge-bg: #246a8c;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e5f0f6 0%, #ffffff 55%, #f5efe6 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgba(27, 45, 59, 0.05);
+  --shadow-hover: 0 14px 30px rgba(27, 45, 59, 0.11);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

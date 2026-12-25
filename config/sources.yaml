@@ -1,0 +1,8 @@
+# Define upstream data sources, ingestion mode, schedule, and owners.
+sources: []
+  # - name: example_api
+  #   type: rest_api
+  #   mode: incremental
+  #   primary_key: id
+  #   cursor_field: updated_at
+  #   owner: data-platform

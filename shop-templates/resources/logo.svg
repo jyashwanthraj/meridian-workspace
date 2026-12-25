@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none">
+  <rect x="2" y="6" width="36" height="36" rx="9" fill="currentColor"/>
+  <path d="M12 29L20 15L28 29H23.6L20 22.4L16.4 29H12Z" fill="#ffffff"/>
+  <circle cx="20" cy="31" r="2.2" fill="#ffffff"/>
+  <text x="49" y="31" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="currentColor">Aurelia</text>
+</svg>

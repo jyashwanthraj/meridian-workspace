@@ -1,0 +1,27 @@
+/* Theme 2: Noir Luxe — Deep Obsidian & Champagne Gold */
+:root {
+  --bg: #0c0c0f;
+  --surface: #141419;
+  --surface-alt: #1b1b22;
+  --text: #f3f1ec;
+  --muted: #9a968c;
+  --border: #2a2830;
+  --accent: #d4b068;
+  --accent-contrast: #0c0c0f;
+  --accent-soft: rgba(212, 176, 104, 0.14);
+  --announcement-bg: #d4b068;
+  --announcement-text: #0c0c0f;
+  --badge-bg: #d4b068;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 80% 20%, rgba(212, 176, 104, 0.16), transparent 55%), linear-gradient(160deg, #16161c 0%, #0c0c0f 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

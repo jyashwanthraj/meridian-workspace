@@ -1,0 +1,14 @@
+env: prod
+log_level: INFO
+
+storage:
+  bronze_path: s3://data-lake-prod/bronze
+  silver_path: s3://data-lake-prod/silver
+  gold_path: s3://data-lake-prod/gold
+
+warehouse:
+  schema_staging: staging
+  schema_marts: marts
+
+quality:
+  fail_on_warning: true

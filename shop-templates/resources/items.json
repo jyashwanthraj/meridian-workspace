@@ -1,0 +1,68 @@
+[
+  {
+    "id": "item-01",
+    "name": "Matte Ceramic Pour-Over",
+    "category": "Kitchen",
+    "price": 48.00,
+    "compareAt": 58.00,
+    "badge": "Best Seller",
+    "inStock": true,
+    "image": "resources/images/item-1.svg",
+    "description": "Hand-glazed stoneware dripper designed for slow, balanced morning extraction."
+  },
+  {
+    "id": "item-02",
+    "name": "Heavyweight Linen Throw",
+    "category": "Home",
+    "price": 120.00,
+    "compareAt": null,
+    "badge": "New",
+    "inStock": true,
+    "image": "resources/images/item-2.svg",
+    "description": "Stonewashed Belgian flax throw with generous drape and breathable warmth."
+  },
+  {
+    "id": "item-03",
+    "name": "Sculpted Brass Desk Lamp",
+    "category": "Lighting",
+    "price": 165.00,
+    "compareAt": 195.00,
+    "badge": "Limited",
+    "inStock": true,
+    "image": "resources/images/item-3.svg",
+    "description": "Brushed solid brass shade with warm dimmable LED and braided fabric cord."
+  },
+  {
+    "id": "item-04",
+    "name": "Cedar & Vetiver Candle",
+    "category": "Wellness",
+    "price": 36.00,
+    "compareAt": null,
+    "badge": null,
+    "inStock": true,
+    "image": "resources/images/item-4.svg",
+    "description": "Small-batch soy wax candle with crisp cedarwood, smoked vetiver, and bergamot."
+  },
+  {
+    "id": "item-05",
+    "name": "Full-Grain Card Folio",
+    "category": "Accessories",
+    "price": 64.00,
+    "compareAt": null,
+    "badge": "Popular",
+    "inStock": true,
+    "image": "resources/images/item-5.svg",
+    "description": "Slim vegetable-tanned leather wallet holding up to 8 cards and folded notes."
+  },
+  {
+    "id": "item-06",
+    "name": "Walnut Valet Tray",
+    "category": "Home",
+    "price": 52.00,
+    "compareAt": null,
+    "badge": null,
+    "inStock": false,
+    "image": "resources/images/item-6.svg",
+    "description": "CNC-milled American walnut catchall finished in natural satin beeswax oil."
+  }
+]

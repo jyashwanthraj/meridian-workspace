@@ -1,0 +1,11 @@
+# Build output (generated automatically by GitHub Actions)
+dist/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

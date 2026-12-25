@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BackfillSim — Replay &amp; Blast-Radius Console</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --panel-2: #16161a;
+      --panel-hover: #1c1c22;
+      --border: #23232a;
+      --border-strong: #32323c;
+      --text: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --cyan: #22d3ee;
+      --go: #10b981;
+      --go-soft: rgba(16, 185, 129, 0.12);
+      --go-border: rgba(16, 185, 129, 0.28);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.28);
+      --nogo: #f43f5e;
+      --nogo-soft: rgba(244, 63, 94, 0.12);
+      --nogo-border: rgba(244, 63, 94, 0.30);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Shell */
+    .shell {
+      display: grid;
+      grid-template-rows: 56px 1fr;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.14) inset;
+    }
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand-sep {
+      color: var(--border-strong);
+      margin: 0 2px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 0;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--panel-hover);
+      color: var(--text);
+      box-shadow: 0 0 0 1px var(--border-strong) inset;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: var(--font);
+      border: 1px solid transparent;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost {
+      background: var(--panel);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--panel-hover);
+      border-color: var(--border-strong);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    /* Workspace body */
+    .workspace {
+      display: grid;
+      grid-template-columns: 296px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: calc(100vh - 56px);
+      position: sticky;
+      top: 56px;
+      overflow-y: auto;
+    }
+
+    .sb-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-group:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sb-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .preset-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--panel-hover);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .field-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    select, input[type="date"], input[type="number"], input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-size: 12px;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    select:focus, input[type="date"]:focus, input[type="number"]:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 999px;
+      outline: none;
+      margin: 4px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+
+    .grid-2-tight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Main content */
+    main {
+      padding: 22px 26px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 1380px;
+      width: 100%;
+    }
+
+    .view { display: none; flex-direction: column; gap: 18px; }
+    .view.active { display: flex; }
+
+    /* Status banner */
+    .hero-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-pill.GO { color: var(--go); background: var(--go-soft); border: 1px solid var(--go-border); }
+    .status-pill.WARN { color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-border); }
+    .status-pill.NO_GO { color: var(--nogo); background: var(--nogo-soft); border: 1px solid var(--nogo-border); }
+
+    .hero-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .delta-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--go-soft);
+      color: var(--go);
+      border: 1px solid var(--go-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .error-banner {
+      display: none;
+      background: var(--nogo-soft);
+      border: 1px solid var(--nogo-border);
+      color: #fecdd3;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 12px;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      transition: border-color 0.14s ease;
+    }
+    .kpi:hover { border-color: var(--border-strong); }
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .kpi-value {
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards */
+    .row-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .card-body {
+      padding: 16px 18px;
+    }
+
+    /* Execution comparison */
+    .plan-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .plan-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .plan-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .plan-tag {
+      font-family: var(--font);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .plan-tag.baseline { background: var(--panel-hover); color: var(--text-muted); }
+    .plan-tag.opt { background: var(--accent-soft); color: var(--accent-hover); }
+    .plan-metrics {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .meter {
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .meter-fill.naive { background: #52525b; }
+    .meter-fill.opt { background: linear-gradient(90deg, #6366f1 0%, #10b981 100%); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+    .mini-stat .ms-l { font-size: 10.5px; color: var(--text-muted); }
+    .mini-stat .ms-v { font-size: 13px; font-weight: 600; font-family: var(--mono); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Guardrails */
+    .guardrails {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guardrails li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .g-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .g-dot.GO { background: var(--go); }
+    .g-dot.WARN { background: var(--warn); }
+    .g-dot.NO_GO { background: var(--nogo); }
+
+    /* SVG DAG */
+    .dag-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .dag-svg {
+      width: 100%;
+      min-width: 620px;
+      height: 290px;
+      display: block;
+    }
+    .dag-node-g { cursor: pointer; }
+    .dag-node-g:hover rect { stroke: var(--accent-hover); }
+
+    /* SVG Skew Chart */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .skew-svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #18181b;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 90;
+      line-height: 1.45;
+    }
+
+    /* Wave Schedule Table */
+    .wave-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wave-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .wave-summary {
+      display: grid;
+      grid-template-columns: 72px 1fr 110px 90px 90px 80px;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .wave-summary:hover { background: var(--panel-2); }
+    .wave-id {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+    .wave-cap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wave-cap .meter { flex: 1; height: 7px; }
+    .wave-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .wave-detail {
+      display: none;
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.015);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wave-card.open .wave-detail { display: flex; }
+    .part-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .part-chip.oom {
+      border-color: var(--nogo-border);
+      color: #fda4af;
+      background: var(--nogo-soft);
+    }
+
+    /* Tables */
+    .table-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-tools input { width: 200px; padding: 5px 9px; }
+    .filter-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th {
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+    tbody tr:hover { background: var(--panel-hover); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .empty-state {
+      padding: 36px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .row-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--border); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wave-summary { grid-template-columns: 60px 1fr 80px; }
+      .wave-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">BackfillSim</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Replay &amp; Blast-Radius Console</span>
+      </div>
+
+      <nav class="tabs" aria-label="Views">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="waves">Wave Schedule</button>
+        <button class="tab-btn" data-tab="audit">Audit Ledger</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="regenBtn">Regenerate Data</button>
+        <button class="btn btn-primary" id="runBtn">Run Simulation</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sb-group">
+          <div class="sb-title">Scenario Presets</div>
+          <div class="presets">
+            <button class="preset-btn" data-preset="default">Default</button>
+            <button class="preset-btn" data-preset="spot96">Spot 96GB</button>
+            <button class="preset-btn" data-preset="safe">Small 5d</button>
+          </div>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-title">Target Window</div>
+          <div class="field">
+            <div class="field-head"><span>Trigger Table</span></div>
+            <select id="table"></select>
+          </div>
+          <div class="grid-2-tight">
+            <div class="field">
+              <div class="field-head"><span>Start Date</span></div>
+              <input type="date" id="start" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span>End Date</span></div>
+              <input type="date" id="end" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-title">Cluster &amp; Guardrails</div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Workers</span>
+              <span class="field-val" id="workersVal">4</span>
+            </div>
+            <input type="range" id="workers" min="1" max="16" step="1" value="4" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Worker Memory</span>
+              <span class="field-val" id="workerMemVal">32 GB</span>
+            </div>
+            <input type="range" id="worker_memory_gb" min="8" max="256" step="8" value="32" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Max Wave Volume</span>
+              <span class="field-val" id="maxWaveVal">35 GB</span>
+            </div>
+            <input type="range" id="max_wave_gb" min="10" max="160" step="5" value="35" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Spot Discount</span>
+              <span class="field-val" id="spotVal">0%</span>
+            </div>
+            <input type="range" id="spot_discount" min="0" max="0.8" step="0.05" value="0" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Retry Probability</span>
+              <span class="field-val" id="retryVal">5%</span>
+            </div>
+            <input type="range" id="retry_probability" min="0" max="0.5" step="0.01" value="0.05" />
+          </div>
+
+          <div class="field">
+            <div class="field-head"><span>NO_GO Partition Cap</span></div>
+            <input type="number" id="max_partitions_nogo" min="1" max="10000" value="120" />
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="error-banner" id="errorBanner"></div>
+
+        <!-- Always-visible status strip -->
+        <section class="hero-strip">
+          <div class="hero-left">
+            <div class="status-pill GO" id="decisionBadge"><span class="status-dot"></span><span id="decisionText">READY</span></div>
+            <div>
+              <div class="hero-title" id="heroTitle">Ready to simulate</div>
+              <div class="hero-meta" id="runMeta">Loading catalog...</div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <span class="delta-chip" id="speedupChip">— speedup</span>
+          </div>
+        </section>
+
+        <!-- Overview Tab -->
+        <div class="view active" id="view-overview">
+          <section class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Affected Partitions</div>
+              <div class="kpi-value" id="kpiParts">—</div>
+              <div class="kpi-sub" id="kpiTables">0 tables</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Raw / Effective GB</div>
+              <div class="kpi-value" id="kpiGb">—</div>
+              <div class="kpi-sub" id="kpiRows">0 rows</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Estimated Cost</div>
+              <div class="kpi-value" id="kpiCost">—</div>
+              <div class="kpi-sub" id="kpiDiscount">on-demand</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Optimized Wall Time</div>
+              <div class="kpi-value" id="kpiWallOpt">—</div>
+              <div class="kpi-sub" id="kpiWallNaive">naive —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Gini Skew</div>
+              <div class="kpi-value" id="kpiGini">—</div>
+              <div class="kpi-sub" id="kpiRatio">p95/p50 —</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">OOM Risk</div>
+              <div class="kpi-value" id="kpiOom">—</div>
+              <div class="kpi-sub" id="kpiSla">0 SLA breaches</div>
+            </div>
+          </section>
+
+          <section class="row-split">
+            <div class="card">
+              <div class="card-head">
+                <h3>Replay Execution Comparison</h3>
+                <span class="card-meta" id="waveCountLabel">0 waves</span>
+              </div>
+              <div class="card-body">
+                <div class="plan-compare">
+                  <div class="plan-row">
+                    <div class="plan-head">
+                      <div class="plan-name">naive_sequential_by_table <span class="plan-tag baseline">Baseline</span></div>
+                      <div class="plan-metrics" id="naiveLabel">—</div>
+                    </div>
+                    <div class="meter"><div class="meter-fill naive" id="naiveBar" style="width:0%"></div></div>
+                  </div>
+                  <div class="plan-row">
+                    <div class="plan-head">
+                      <div class="plan-name">depth_wave_balanced_lpt <span class="plan-tag opt">Optimized</span></div>
+                      <div class="plan-metrics" id="optLabel">—</div>
+                    </div>
+                    <div class="meter"><div class="meter-fill opt" id="optBar" style="width:0%"></div></div>
+                  </div>
+                </div>
+                <div class="mini-stats">
+                  <div class="mini-stat">
+                    <div class="ms-l">Peak Wave Load</div>
+                    <div class="ms-v" id="msPeakGb">—</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="ms-l">Time Saved</div>
+                    <div class="ms-v" id="msTimeSaved">—</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="ms-l">Effective Shuffle</div>
+                    <div class="ms-v" id="msShuffle">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Guardrail Findings</h3>
+                <span class="card-meta" id="findingsCount">0 items</span>
+              </div>
+              <div class="card-body">
+                <ul class="guardrails" id="findingsList"></ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="row-split">
+            <div class="card">
+              <div class="card-head">
+                <h3>Medallion DAG Lineage</h3>
+                <span class="card-meta">Click any node to simulate</span>
+              </div>
+              <div class="card-body dag-wrap">
+                <svg class="dag-svg" id="dagSvg" viewBox="0 0 700 290"></svg>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Partition Size Skew</h3>
+                <span class="card-meta" id="skewStats">Top 32 affected</span>
+              </div>
+              <div class="card-body chart-wrap">
+                <svg class="skew-svg" id="skewSvg" viewBox="0 0 560 250"></svg>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Wave Schedule Tab -->
+        <div class="view" id="view-waves">
+          <div class="card">
+            <div class="card-head">
+              <h3>Balanced Wave Execution Schedule</h3>
+              <span class="card-meta" id="waveTabMeta">Click a wave to inspect partitions</span>
+            </div>
+            <div class="card-body">
+              <div class="wave-list" id="waveList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Ledger Tab -->
+        <div class="view" id="view-audit">
+          <div class="card">
+            <div class="card-head">
+              <h3>SQLite Audit Ledger</h3>
+              <div class="table-tools">
+                <input type="text" id="auditSearch" placeholder="Filter table or run ID..." />
+                <button class="filter-pill active" data-filter="ALL">All</button>
+                <button class="filter-pill" data-filter="GO">GO</button>
+                <button class="filter-pill" data-filter="WARN">WARN</button>
+                <button class="filter-pill" data-filter="NO_GO">NO_GO</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Run ID</th>
+                    <th>Decision</th>
+                    <th>Trigger Table</th>
+                    <th>Partition Window</th>
+                    <th>Partitions</th>
+                    <th>Size GB</th>
+                    <th>Cost USD</th>
+                    <th>Speedup</th>
+                    <th>Gini</th>
+                    <th>OOM</th>
+                  </tr>
+                </thead>
+                <tbody id="auditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const state = {
+      tables: [],
+      auditRuns: [],
+      auditFilter: "ALL",
+      minDate: "",
+      maxDate: "",
+      lastReport: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function showError(msg) {
+      const el = $("errorBanner");
+      el.textContent = msg || "";
+      el.style.display = msg ? "block" : "none";
+    }
+
+    function syncRangeLabels() {
+      $("workersVal").textContent = $("workers").value;
+      $("workerMemVal").textContent = `${$("worker_memory_gb").value} GB`;
+      $("maxWaveVal").textContent = `${$("max_wave_gb").value} GB`;
+      $("spotVal").textContent = `${Math.round(Number($("spot_discount").value) * 100)}%`;
+      $("retryVal").textContent = `${Math.round(Number($("retry_probability").value) * 100)}%`;
+    }
+
+    function renderDag(affectedSet = new Set(), trigger = "") {
+      const svg = $("dagSvg");
+      svg.innerHTML = "";
+      const layers = ["bronze", "silver", "gold"];
+      const laneX = { bronze: 24, silver: 256, gold: 488 };
+      const nodeW = 186;
+      const nodeH = 54;
+      const positions = {};
+
+      // Lane headers
+      for (const layer of layers) {
+        const x = laneX[layer];
+        const hdr = svgEl("text", {
+          x: x + nodeW / 2,
+          y: 18,
+          "text-anchor": "middle",
+          fill: "#71717a",
+          "font-size": 10,
+          "font-weight": 700,
+          "letter-spacing": "0.1em",
+        });
+        hdr.textContent = layer.toUpperCase();
+        svg.appendChild(hdr);
+
+        const items = state.tables.filter((t) => t.layer === layer);
+        const totalH = items.length * nodeH + Math.max(0, items.length - 1) * 20;
+        const startY = 34 + Math.max(0, (240 - totalH) / 2);
+        items.forEach((t, idx) => {
+          positions[t.name] = { x, y: startY + idx * (nodeH + 20), spec: t };
+        });
+      }
+
+      // Curved Bezier edges
+      for (const t of state.tables) {
+        const dst = positions[t.name];
+        if (!dst) continue;
+        for (const parent of t.upstream || []) {
+          const src = positions[parent];
+          if (!src) continue;
+          const x1 = src.x + nodeW;
+          const y1 = src.y + nodeH / 2;
+          const x2 = dst.x;
+          const y2 = dst.y + nodeH / 2;
+          const cx = (x1 + x2) / 2;
+          const active = affectedSet.has(parent) && affectedSet.has(t.name);
+          const path = svgEl("path", {
+            d: `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`,
+            fill: "none",
+            stroke: active ? "#6366f1" : "#27272f",
+            "stroke-width": active ? "2" : "1.2",
+            opacity: active ? "0.95" : "0.7",
+          });
+          svg.appendChild(path);
+        }
+      }
+
+      // Nodes
+      for (const [name, pos] of Object.entries(positions)) {
+        const isTrigger = name === trigger;
+        const isAffected = affectedSet.has(name);
+        const g = svgEl("g", { class: "dag-node-g" });
+        g.addEventListener("click", () => {
+          $("table").value = name;
+          runSimulation();
+        });
+
+        const fill = isTrigger ? "rgba(99,102,241,0.18)" : isAffected ? "#171722" : "#0e0e11";
+        const stroke = isTrigger ? "#818cf8" : isAffected ? "#6366f1" : "#24242b";
+        const rect = svgEl("rect", {
+          x: pos.x,
+          y: pos.y,
+          width: nodeW,
+          height: nodeH,
+          rx: 9,
+          fill,
+          stroke,
+          "stroke-width": isTrigger ? "1.8" : "1.2",
+          opacity: isAffected || !trigger ? "1" : "0.45",
+        });
+        g.appendChild(rect);
+
+        const dot = svgEl("circle", {
+          cx: pos.x + 14,
+          cy: pos.y + 20,
+          r: 3.5,
+          fill: isTrigger ? "#22d3ee" : isAffected ? "#818cf8" : "#52525b",
+        });
+        g.appendChild(dot);
+
+        const label = svgEl("text", {
+          x: pos.x + 25,
+          y: pos.y + 24,
+          fill: isAffected || !trigger ? "#f4f4f5" : "#71717a",
+          "font-size": 11.5,
+          "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+          "font-weight": 600,
+        });
+        label.textContent = name;
+        g.appendChild(label);
+
+        const sub = svgEl("text", {
+          x: pos.x + 14,
+          y: pos.y + 41,
+          fill: "#71717a",
+          "font-size": 10,
+          "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+        });
+        sub.textContent = `lb ${pos.spec.lookback_days}d · shuf ×${pos.spec.shuffle_multiplier}`;
+        g.appendChild(sub);
+
+        svg.appendChild(g);
+      }
+    }
+
+    function renderSkewChart(report) {
+      const svg = $("skewSvg");
+      svg.innerHTML = "";
+      const tip = $("tooltip");
+      const hotSet = new Set(report.skew.hot_partitions);
+      const parts = [...report.affected_partitions]
+        .sort((a, b) => b.size_gb - a.size_gb)
+        .slice(0, 32);
+
+      if (!parts.length) return;
+      const W = 560;
+      const H = 250;
+      const pad = { l: 42, r: 12, t: 18, b: 28 };
+      const innerW = W - pad.l - pad.r;
+      const innerH = H - pad.t - pad.b;
+      const maxGb = Math.max(...parts.map((p) => p.size_gb), 1) * 1.12;
+
+      // Grid lines
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (innerH * i) / 4;
+        const val = maxGb * (1 - i / 4);
+        svg.appendChild(svgEl("line", {
+          x1: pad.l, y1: y, x2: W - pad.r, y2: y,
+          stroke: "#1f1f27", "stroke-width": 1,
+        }));
+        const txt = svgEl("text", {
+          x: pad.l - 7, y: y + 3,
+          "text-anchor": "end",
+          fill: "#71717a",
+          "font-size": 10,
+          "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+        });
+        txt.textContent = `${val.toFixed(0)}G`;
+        svg.appendChild(txt);
+      }
+
+      // p50 / p95 dashed threshold lines
+      const drawRef = (val, label, color) => {
+        const y = pad.t + innerH * (1 - val / maxGb);
+        svg.appendChild(svgEl("line", {
+          x1: pad.l, y1: y, x2: W - pad.r, y2: y,
+          stroke: color, "stroke-width": 1, "stroke-dasharray": "4 3", opacity: "0.75",
+        }));
+        const lbl = svgEl("text", {
+          x: W - pad.r - 2, y: Math.max(pad.t + 8, y - 4),
+          "text-anchor": "end",
+          fill: color,
+          "font-size": 9.5,
+          "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+        });
+        lbl.textContent = `${label} (${val.toFixed(1)}G)`;
+        svg.appendChild(lbl);
+      };
+
+      const step = innerW / parts.length;
+      const barW = Math.max(4, step - 3);
+      parts.forEach((p, idx) => {
+        const id = `${p.table}@${p.partition_date}`;
+        const h = Math.max(3, (p.size_gb / maxGb) * innerH);
+        const x = pad.l + idx * step + 1.5;
+        const y = pad.t + innerH - h;
+        const isHot = hotSet.has(id);
+        const bar = svgEl("rect", {
+          x, y, width: barW, height: h, rx: 2,
+          fill: isHot ? "#f43f5e" : "#6366f1",
+          opacity: isHot ? "0.95" : "0.78",
+        });
+        bar.style.cursor = "pointer";
+        bar.addEventListener("mousemove", (ev) => {
+          tip.style.display = "block";
+          tip.style.left = `${ev.clientX + 12}px`;
+          tip.style.top = `${ev.clientY - 12}px`;
+          tip.innerHTML = `<strong>${id}</strong><br/>Size: ${p.size_gb.toFixed(2)} GB<br/>Mem: ${p.estimated_memory_gb.toFixed(1)} GB${p.oom_risk ? " (OOM)" : ""}<br/>Time: ${p.estimated_seconds.toFixed(0)}s`;
+        });
+        bar.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        svg.appendChild(bar);
+      });
+
+      drawRef(report.skew.p95_gb, "p95", "#f59e0b");
+      drawRef(report.skew.p50_gb, "p50", "#10b981");
+
+      const footer = svgEl("text", {
+        x: pad.l, y: H - 8,
+        fill: "#71717a",
+        "font-size": 10,
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      });
+      footer.textContent = `Red = hot partition (> max(p95, 2.5×p50)) · Sorted descending by raw GB`;
+      svg.appendChild(footer);
+    }
+
+    function renderWaves(report) {
+      const container = $("waveList");
+      container.innerHTML = "";
+      const cap = Math.max(Number($("max_wave_gb").value) || 35, 1);
+      $("waveTabMeta").textContent = `${report.optimized_plan.waves.length} waves · peak ${report.optimized_plan.peak_wave_gb.toFixed(1)} GB · ${report.optimized_plan.workers} workers`;
+
+      for (const w of report.optimized_plan.waves) {
+        const card = document.createElement("div");
+        card.className = "wave-card";
+        const pct = Math.min(100, (w.total_gb / cap) * 100);
+        const hasOom = w.partitions.some((p) => p.oom_risk);
+        card.innerHTML = `
+          <div class="wave-summary">
+            <div class="wave-id">W${String(w.wave_index + 1).padStart(2, "0")}</div>
+            <div class="wave-cap">
+              <div class="meter"><div class="meter-fill ${hasOom ? "naive" : "opt"}" style="width:${pct}%;${hasOom ? "background:#f43f5e;" : ""}"></div></div>
+              <span class="wave-num">${w.total_gb.toFixed(1)} / ${cap} GB</span>
+            </div>
+            <div class="wave-num">${w.partitions.length} parts</div>
+            <div class="wave-num wave-hide-sm">${(w.wall_seconds / 60).toFixed(1)} min</div>
+            <div class="wave-num wave-hide-sm">mem ${w.max_memory_gb.toFixed(0)}G</div>
+            <div class="wave-num wave-hide-sm">$${w.estimated_cost_usd.toFixed(2)}</div>
+          </div>
+          <div class="wave-detail">
+            ${w.partitions.map((p) => `<span class="part-chip ${p.oom_risk ? "oom" : ""}">${p.table}@${p.partition_date} · ${p.size_gb.toFixed(1)}G</span>`).join("")}
+          </div>
+        `;
+        card.querySelector(".wave-summary").addEventListener("click", () => {
+          card.classList.toggle("open");
+        });
+        container.appendChild(card);
+      }
+    }
+
+    function renderAuditTable() {
+      const body = $("auditBody");
+      const q = $("auditSearch").value.trim().toLowerCase();
+      const filtered = state.auditRuns.filter((r) => {
+        if (state.auditFilter !== "ALL" && r.decision !== state.auditFilter) return false;
+        if (q && !`${r.run_id} ${r.trigger_table}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      body.innerHTML = "";
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="10" class="empty-state">No matching simulation runs.</td></tr>`;
+        return;
+      }
+      for (const row of filtered) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="color:var(--text)">${row.run_id}</td>
+          <td><span class="status-pill ${row.decision}"><span class="status-dot"></span>${row.decision}</span></td>
+          <td>${row.trigger_table}</td>
+          <td>${row.start_date} .. ${row.end_date}</td>
+          <td>${row.total_partitions}</td>
+          <td>${Number(row.total_size_gb).toFixed(1)}</td>
+          <td>$${Number(row.total_cost_usd).toFixed(2)}</td>
+          <td style="color:var(--go)">${Number(row.speedup_factor).toFixed(2)}x</td>
+          <td>${Number(row.gini_skew).toFixed(3)}</td>
+          <td>${row.oom_partitions}</td>
+        `;
+        body.appendChild(tr);
+      }
+    }
+
+    function renderReport(report) {
+      state.lastReport = report;
+      const badge = $("decisionBadge");
+      badge.className = `status-pill ${report.decision}`;
+      $("decisionText").textContent = report.decision;
+      $("heroTitle").textContent = `${report.trigger_table} backfill blast radius`;
+      $("runMeta").textContent = `run ${report.run_id} · ${report.start_date} → ${report.end_date} · ${report.affected_tables.length} tables`;
+      const savedMin = (report.naive_plan.total_wall_seconds - report.optimized_plan.total_wall_seconds) / 60;
+      $("speedupChip").textContent = `${report.speedup_factor.toFixed(2)}x faster · -${savedMin.toFixed(1)}m`;
+
+      $("kpiParts").textContent = report.total_partitions.toLocaleString();
+      $("kpiTables").textContent = `${report.affected_tables.length} affected tables`;
+      $("kpiGb").textContent = `${report.total_size_gb.toFixed(0)} / ${report.total_effective_gb.toFixed(0)}`;
+      $("kpiRows").textContent = `${(report.total_rows / 1e6).toFixed(1)}M rows`;
+      $("kpiCost").textContent = `$${report.total_cost_usd.toFixed(2)}`;
+      const disc = Math.round(Number($("spot_discount").value || 0) * 100);
+      $("kpiDiscount").textContent = disc > 0 ? `${disc}% spot discount` : "on-demand rate";
+      $("kpiWallOpt").textContent = `${(report.optimized_plan.total_wall_seconds / 60).toFixed(1)}m`;
+      $("kpiWallNaive").textContent = `naive ${(report.naive_plan.total_wall_seconds / 60).toFixed(1)}m`;
+      $("kpiGini").textContent = report.skew.gini.toFixed(3);
+      $("kpiRatio").textContent = `p95/p50 ${report.skew.p95_to_p50_ratio.toFixed(2)}x`;
+      $("kpiOom").textContent = report.optimized_plan.oom_partitions.toLocaleString();
+      $("kpiOom").style.color = report.optimized_plan.oom_partitions > 0 ? "var(--nogo)" : "var(--go)";
+      $("kpiSla").textContent = `${report.sla_breaches.length} SLA breach(es)`;
+
+      const maxWall = Math.max(report.naive_plan.total_wall_seconds, report.optimized_plan.total_wall_seconds, 1);
+      $("naiveLabel").textContent = `${(report.naive_plan.total_wall_seconds / 60).toFixed(1)}m · ${report.naive_plan.waves.length}w · 1 worker`;
+      $("optLabel").textContent = `${(report.optimized_plan.total_wall_seconds / 60).toFixed(1)}m · ${report.optimized_plan.waves.length}w · ${report.optimized_plan.workers} workers`;
+      $("naiveBar").style.width = `${(report.naive_plan.total_wall_seconds / maxWall) * 100}%`;
+      $("optBar").style.width = `${(report.optimized_plan.total_wall_seconds / maxWall) * 100}%`;
+      $("waveCountLabel").textContent = `${report.optimized_plan.waves.length} waves`;
+      $("msPeakGb").textContent = `${report.optimized_plan.peak_wave_gb.toFixed(1)} GB`;
+      $("msTimeSaved").textContent = `${savedMin.toFixed(1)} min`;
+      const ratio = report.total_size_gb > 0 ? report.total_effective_gb / report.total_size_gb : 1;
+      $("msShuffle").textContent = `×${ratio.toFixed(2)}`;
+
+      const list = $("findingsList");
+      list.innerHTML = "";
+      $("findingsCount").textContent = `${report.reasons.length} item(s)`;
+      for (const reason of report.reasons) {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="g-dot ${report.decision}"></span><span>${reason}</span>`;
+        list.appendChild(li);
+      }
+
+      $("skewStats").textContent = `p50 ${report.skew.p50_gb.toFixed(1)}G · p95 ${report.skew.p95_gb.toFixed(1)}G · max ${report.skew.max_gb.toFixed(1)}G`;
+
+      renderDag(new Set(report.affected_tables), report.trigger_table);
+      renderSkewChart(report);
+      renderWaves(report);
+    }
+
+    async function loadAudit() {
+      const res = await fetch("/api/audit");
+      const data = await res.json();
+      state.auditRuns = data.runs || [];
+      renderAuditTable();
+    }
+
+    async function loadCatalog() {
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      state.tables = data.tables;
+      state.minDate = data.min_date;
+      state.maxDate = data.max_date;
+      const select = $("table");
+      select.innerHTML = "";
+      for (const t of state.tables) {
+        const opt = document.createElement("option");
+        opt.value = t.name;
+        opt.textContent = `${t.name} (${t.layer})`;
+        select.appendChild(opt);
+      }
+      select.value = "raw_orders";
+      $("start").value = data.min_date;
+      $("end").value = data.max_date;
+      renderDag();
+    }
+
+    async function runSimulation() {
+      showError("");
+      const btn = $("runBtn");
+      btn.disabled = true;
+      btn.textContent = "Simulating...";
+      try {
+        const res = await fetch("/api/simulate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            table: $("table").value,
+            start: $("start").value,
+            end: $("end").value,
+            workers: Number($("workers").value),
+            worker_memory_gb: Number($("worker_memory_gb").value),
+            max_wave_gb: Number($("max_wave_gb").value),
+            spot_discount: Number($("spot_discount").value),
+            retry_probability: Number($("retry_probability").value),
+            max_partitions_nogo: Number($("max_partitions_nogo").value),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) { showError(data.error || "Simulation failed."); return; }
+        renderReport(data.report);
+        await loadAudit();
+      } catch (err) {
+        showError(`Connection error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Simulation";
+      }
+    }
+
+    async function regenerate() {
+      showError("");
+      const btn = $("regenBtn");
+      btn.disabled = true;
+      try {
+        const seed = Math.floor(Math.random() * 10000);
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ days: 30, seed }),
+        });
+        if (!res.ok) throw new Error("Failed to regenerate catalog.");
+        await loadCatalog();
+        await runSimulation();
+      } catch (err) {
+        showError(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        btn.classList.add("active");
+        $(`view-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        if (p === "default") {
+          $("start").value = state.minDate;
+          $("end").value = state.maxDate;
+          $("workers").value = 4;
+          $("worker_memory_gb").value = 32;
+          $("max_wave_gb").value = 35;
+          $("spot_discount").value = 0;
+        } else if (p === "spot96") {
+          $("start").value = state.minDate;
+          $("end").value = state.maxDate;
+          $("workers").value = 4;
+          $("worker_memory_gb").value = 96;
+          $("max_wave_gb").value = 80;
+          $("spot_discount").value = 0.3;
+        } else if (p === "safe") {
+          $("start").value = state.minDate;
+          const d = new Date(state.minDate + "T00:00:00");
+          d.setDate(d.getDate() + 4);
+          $("end").value = d.toISOString().slice(0, 10);
+          $("workers").value = 4;
+          $("worker_memory_gb").value = 64;
+          $("max_wave_gb").value = 40;
+          $("spot_discount").value = 0.2;
+        }
+        syncRangeLabels();
+        runSimulation();
+      });
+    });
+
+    ["workers", "worker_memory_gb", "max_wave_gb", "spot_discount", "retry_probability"].forEach((id) => {
+      $(id).addEventListener("input", syncRangeLabels);
+    });
+
+    $("auditSearch").addEventListener("input", renderAuditTable);
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.auditFilter = pill.dataset.filter;
+        renderAuditTable();
+      });
+    });
+
+    $("runBtn").addEventListener("click", runSimulation);
+    $("regenBtn").addEventListener("click", regenerate);
+
+    (async () => {
+      syncRangeLabels();
+      await loadCatalog();
+      await loadAudit();
+      await runSimulation();
+    })();
+  </script>
+</body>
+</html>

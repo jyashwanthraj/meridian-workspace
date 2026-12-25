@@ -1,0 +1,27 @@
+/* Theme 4: Bold Studio — High-Contrast Swiss Modern */
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-alt: #ebebeb;
+  --text: #0a0a0a;
+  --muted: #525252;
+  --border: #0a0a0a;
+  --accent: #ff441f;
+  --accent-contrast: #ffffff;
+  --accent-soft: #ffe8e3;
+  --announcement-bg: #0a0a0a;
+  --announcement-text: #ffffff;
+  --badge-bg: #ff441f;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(120deg, #ffffff 0%, #f2f2f2 65%, #ffe6df 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

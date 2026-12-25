@@ -1,0 +1,27 @@
+/* Theme 1: Atelier Minimal — Luxury Light Editorial */
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-alt: #f2efe9;
+  --text: #181715;
+  --muted: #6c675e;
+  --border: #e6e0d6;
+  --accent: #181715;
+  --accent-contrast: #faf9f6;
+  --accent-soft: #eeeae2;
+  --announcement-bg: #181715;
+  --announcement-text: #faf9f6;
+  --badge-bg: #181715;
+  --badge-text: #faf9f6;
+  --hero-gradient: linear-gradient(135deg, #f4f1eb 0%, #ffffff 55%, #ece6dc 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(24, 23, 21, 0.04);
+  --shadow-hover: 0 14px 32px rgba(24, 23, 21, 0.09);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.08em;
+}

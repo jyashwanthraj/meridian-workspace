@@ -1,0 +1,31 @@
+{
+  "name": "Aurelia Goods",
+  "tagline": "Thoughtfully crafted essentials for everyday living.",
+  "defaultTheme": "atelier-minimal",
+  "showThemeSwitcher": true,
+  "currency": "$",
+  "announcement": "Complimentary shipping on all orders over $75 · New seasonal release now live",
+  "logo": "resources/logo.svg",
+  "hero": {
+    "eyebrow": "Seasonal Collection · 2026",
+    "headline": "Quietly refined objects made to last.",
+    "description": "Replace this text, your logo, and product photos inside the resources/ folder — no coding or build tools required.",
+    "primaryCta": "Shop Collection",
+    "secondaryCta": "Our Story"
+  },
+  "about": {
+    "title": "Built around quality and restraint",
+    "text": "Every piece in our catalog is produced in small batches with durable materials and timeless proportions. Update this story directly in resources/shop.json."
+  },
+  "contact": {
+    "email": "hello@aureliagoods.example",
+    "phone": "+1 (555) 234-5678",
+    "whatsapp": "15552345678",
+    "address": "420 Mercer Street, Suite 3B, New York",
+    "hours": "Mon–Sat: 10:00 AM – 7:00 PM"
+  },
+  "social": {
+    "instagram": "https://instagram.com",
+    "twitter": "https://x.com"
+  }
+}

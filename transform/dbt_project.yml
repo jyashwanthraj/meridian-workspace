@@ -1,0 +1,19 @@
+name: data_transform
+version: "0.1.0"
+config-version: 2
+
+profile: data_transform
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  data_transform:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

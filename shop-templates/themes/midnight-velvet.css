@@ -1,0 +1,27 @@
+/* Theme: Midnight Velvet (Luxury & Dark · Dark) */
+:root {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-alt: #182235;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #253349;
+  --accent: #93c5fd;
+  --accent-contrast: #090d16;
+  --accent-soft: color-mix(in srgb, #93c5fd 14%, transparent);
+  --announcement-bg: #93c5fd;
+  --announcement-text: #090d16;
+  --badge-bg: #93c5fd;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #93c5fd 18%, transparent), transparent 55%), linear-gradient(160deg, #182235 0%, #090d16 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

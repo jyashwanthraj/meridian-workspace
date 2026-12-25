@@ -1,0 +1,27 @@
+/* Theme: Vapor Grid (Bold & Streetwear · Dark) */
+:root {
+  --bg: #0d0b1a;
+  --surface: #16122c;
+  --surface-alt: #211b40;
+  --text: #f4f0ff;
+  --muted: #a49bc2;
+  --border: #ff4fd8;
+  --accent: #ff4fd8;
+  --accent-contrast: #0d0b1a;
+  --accent-soft: color-mix(in srgb, #ff4fd8 14%, transparent);
+  --announcement-bg: #ff4fd8;
+  --announcement-text: #0d0b1a;
+  --badge-bg: #00e5ff;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #ff4fd8 18%, transparent), transparent 55%), linear-gradient(160deg, #211b40 0%, #0d0b1a 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

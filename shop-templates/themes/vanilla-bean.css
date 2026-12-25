@@ -1,0 +1,27 @@
+/* Theme: Vanilla Bean (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #fbf8f1;
+  --surface: #ffffff;
+  --surface-alt: #f1eadc;
+  --text: #262018;
+  --muted: #6d6355;
+  --border: #e2d8c5;
+  --accent: #6e5638;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #6e5638 14%, transparent);
+  --announcement-bg: #262018;
+  --announcement-text: #fbf8f1;
+  --badge-bg: #6e5638;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f1eadc 0%, #ffffff 58%, #fbf8f1 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

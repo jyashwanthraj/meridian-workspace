@@ -1,0 +1,27 @@
+/* Theme: Velvet Night (Luxury & Dark · Dark) */
+:root {
+  --bg: #0e0c15;
+  --surface: #161321;
+  --surface-alt: #1f1b2e;
+  --text: #f2eff8;
+  --muted: #9d94b0;
+  --border: #2f2942;
+  --accent: #c8a9e6;
+  --accent-contrast: #0e0c15;
+  --accent-soft: color-mix(in srgb, #c8a9e6 14%, transparent);
+  --announcement-bg: #c8a9e6;
+  --announcement-text: #0e0c15;
+  --badge-bg: #c8a9e6;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #c8a9e6 18%, transparent), transparent 55%), linear-gradient(160deg, #1f1b2e 0%, #0e0c15 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

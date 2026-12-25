@@ -1,0 +1,27 @@
+/* Theme: Suede Warm (Fashion & Heritage · Light) */
+:root {
+  --bg: #f5f0ea;
+  --surface: #fcf9f5;
+  --surface-alt: #e8dfd3;
+  --text: #281e15;
+  --muted: #6c5b4c;
+  --border: #d9cbb9;
+  --accent: #7c5338;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #7c5338 14%, transparent);
+  --announcement-bg: #281e15;
+  --announcement-text: #f5f0ea;
+  --badge-bg: #7c5338;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e8dfd3 0%, #fcf9f5 58%, #f5f0ea 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 4px;
+  --radius-btn: 2px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.07em;
+}

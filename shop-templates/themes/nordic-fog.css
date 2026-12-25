@@ -1,0 +1,27 @@
+/* Theme: Nordic Fog (Minimal & Editorial · Light) */
+:root {
+  --bg: #f3f5f6;
+  --surface: #ffffff;
+  --surface-alt: #e8ecef;
+  --text: #1c2429;
+  --muted: #5f6e78;
+  --border: #d7dfe4;
+  --accent: #364958;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #364958 14%, transparent);
+  --announcement-bg: #1c2429;
+  --announcement-text: #f3f5f6;
+  --badge-bg: #364958;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e8ecef 0%, #ffffff 58%, #f3f5f6 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.08em;
+}

@@ -1,15 +1,8 @@
-/* Static storefront loader — reads everything from resources/shop.json & resources/items.json */
-const THEMES = [
-  { id: "atelier-minimal", label: "Atelier Minimal" },
-  { id: "noir-luxe", label: "Noir Luxe" },
-  { id: "botanical-fresh", label: "Botanical Fresh" },
-  { id: "bold-studio", label: "Bold Studio" },
-  { id: "coastal-calm", label: "Coastal Calm" },
-];
-
+/* Static storefront loader — supports 100 themes via resources/themes.json + ?theme=<id> */
 const state = {
   shop: null,
   items: [],
+  themes: [],
   category: "All",
   search: "",
   cart: [],
@@ -31,13 +24,25 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => { el.style.display = "none"; }, 2200);
 }
 
-function setTheme(themeId) {
-  const valid = THEMES.find((t) => t.id === themeId) ? themeId : THEMES[0].id;
+function setTheme(themeId, updateUrl = true) {
+  const found = state.themes.find((t) => t.id === themeId);
+  const valid = found ? found.id : (state.themes[0]?.id || "atelier-minimal");
   $("themeStylesheet").setAttribute("href", `themes/${valid}.css`);
   localStorage.setItem("shop_selected_theme", valid);
-  document.querySelectorAll(".theme-pill").forEach((pill) => {
-    pill.classList.toggle("active", pill.dataset.theme === valid);
-  });
+
+  const select = $("themeSelect");
+  if (select && select.value !== valid) select.value = valid;
+
+  const dlZip = $("downloadActiveZip");
+  const dlCss = $("downloadActiveCss");
+  if (dlZip) dlZip.href = `downloads/${valid}.zip`;
+  if (dlCss) dlCss.href = `themes/${valid}.css`;
+
+  if (updateUrl && window.history && window.history.replaceState) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("theme", valid);
+    window.history.replaceState({}, "", url.toString());
+  }
 }
 
 function renderThemeBar() {
@@ -46,17 +51,26 @@ function renderThemeBar() {
     return;
   }
   $("themeBar").hidden = false;
-  const pills = $("themePills");
-  pills.innerHTML = "";
-  for (const theme of THEMES) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "theme-pill";
-    btn.dataset.theme = theme.id;
-    btn.textContent = theme.label;
-    btn.addEventListener("click", () => setTheme(theme.id));
-    pills.appendChild(btn);
+  const select = $("themeSelect");
+  if (!select) return;
+  select.innerHTML = "";
+  const grouped = {};
+  for (const t of state.themes) {
+    if (!grouped[t.category]) grouped[t.category] = [];
+    grouped[t.category].push(t);
   }
+  for (const [category, items] of Object.entries(grouped)) {
+    const group = document.createElement("optgroup");
+    group.label = category;
+    for (const t of items) {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${t.name} (${t.mode})`;
+      group.appendChild(opt);
+    }
+    select.appendChild(group);
+  }
+  select.addEventListener("change", (e) => setTheme(e.target.value));
 }
 
 function renderShopInfo() {
@@ -296,9 +310,22 @@ async function init() {
   state.shop = await shopRes.json();
   state.items = await itemsRes.json();
 
+  try {
+    const themesRes = await fetch("resources/themes.json");
+    if (themesRes.ok) state.themes = await themesRes.json();
+  } catch {
+    state.themes = [];
+  }
+  if (!state.themes.length) {
+    state.themes = [{ id: state.shop.defaultTheme || "atelier-minimal", name: "Default", category: "Theme", mode: "light" }];
+  }
+
   renderThemeBar();
+  const urlTheme = new URLSearchParams(window.location.search).get("theme");
   const saved = localStorage.getItem("shop_selected_theme");
-  setTheme(state.shop.showThemeSwitcher && saved ? saved : state.shop.defaultTheme);
+  const chosen = urlTheme || (state.shop.showThemeSwitcher && saved ? saved : state.shop.defaultTheme);
+  setTheme(chosen, false);
+
   renderShopInfo();
   renderCategories();
   renderProducts();

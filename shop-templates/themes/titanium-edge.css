@@ -1,0 +1,27 @@
+/* Theme: Titanium Edge (Tech & Gadgets · Light) */
+:root {
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --surface-alt: #e7e8ec;
+  --text: #14161b;
+  --muted: #596070;
+  --border: #d4d6de;
+  --accent: #334155;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #334155 14%, transparent);
+  --announcement-bg: #14161b;
+  --announcement-text: #f4f4f6;
+  --badge-bg: #334155;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e7e8ec 0%, #ffffff 58%, #f4f4f6 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

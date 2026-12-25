@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-from collections import defaultdict
 from datetime import date, timedelta
 
 from src.transformation.graph import build_downstream_map, topological_order

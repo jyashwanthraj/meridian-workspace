@@ -1,0 +1,27 @@
+/* Theme: Obsidian Gold (Luxury & Dark · Dark) */
+:root {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-alt: #18181d;
+  --text: #f5f2eb;
+  --muted: #9c968b;
+  --border: #26252c;
+  --accent: #e2be72;
+  --accent-contrast: #09090b;
+  --accent-soft: color-mix(in srgb, #e2be72 14%, transparent);
+  --announcement-bg: #e2be72;
+  --announcement-text: #09090b;
+  --badge-bg: #e2be72;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #e2be72 18%, transparent), transparent 55%), linear-gradient(160deg, #18181d 0%, #09090b 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

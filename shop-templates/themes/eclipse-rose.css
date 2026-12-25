@@ -1,0 +1,27 @@
+/* Theme: Eclipse Rose (Luxury & Dark · Dark) */
+:root {
+  --bg: #120d10;
+  --surface: #1c1419;
+  --surface-alt: #261b22;
+  --text: #f6edf1;
+  --muted: #aa939e;
+  --border: #382630;
+  --accent: #e2a3b7;
+  --accent-contrast: #120d10;
+  --accent-soft: color-mix(in srgb, #e2a3b7 14%, transparent);
+  --announcement-bg: #e2a3b7;
+  --announcement-text: #120d10;
+  --badge-bg: #e2a3b7;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #e2a3b7 18%, transparent), transparent 55%), linear-gradient(160deg, #261b22 0%, #120d10 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

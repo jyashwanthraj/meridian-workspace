@@ -1,0 +1,27 @@
+/* Theme: Swiss Signal (Bold & Streetwear · Light) */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-alt: #ededeb;
+  --text: #111111;
+  --muted: #555555;
+  --border: #111111;
+  --accent: #d90429;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #d90429 14%, transparent);
+  --announcement-bg: #111111;
+  --announcement-text: #f7f7f5;
+  --badge-bg: #d90429;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #ededeb 0%, #ffffff 58%, #f7f7f5 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

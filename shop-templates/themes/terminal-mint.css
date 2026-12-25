@@ -1,0 +1,27 @@
+/* Theme: Terminal Mint (Tech & Gadgets · Dark) */
+:root {
+  --bg: #080c0a;
+  --surface: #101713;
+  --surface-alt: #16211b;
+  --text: #e8f5ee;
+  --muted: #8fa89a;
+  --border: #22332a;
+  --accent: #34d399;
+  --accent-contrast: #080c0a;
+  --accent-soft: color-mix(in srgb, #34d399 14%, transparent);
+  --announcement-bg: #34d399;
+  --announcement-text: #080c0a;
+  --badge-bg: #34d399;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #34d399 18%, transparent), transparent 55%), linear-gradient(160deg, #16211b 0%, #080c0a 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

@@ -1,0 +1,27 @@
+/* Theme: Matte Graphite (Tech & Gadgets · Dark) */
+:root {
+  --bg: #0f1012;
+  --surface: #181a1e;
+  --surface-alt: #22252b;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #2f333c;
+  --accent: #60a5fa;
+  --accent-contrast: #0f1012;
+  --accent-soft: color-mix(in srgb, #60a5fa 14%, transparent);
+  --announcement-bg: #60a5fa;
+  --announcement-text: #0f1012;
+  --badge-bg: #60a5fa;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #60a5fa 18%, transparent), transparent 55%), linear-gradient(160deg, #22252b 0%, #0f1012 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

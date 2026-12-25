@@ -1,0 +1,27 @@
+/* Theme: Fern Market (Botanical & Organic · Light) */
+:root {
+  --bg: #f1f5f1;
+  --surface: #fbfdfb;
+  --surface-alt: #e1ebe1;
+  --text: #182b1f;
+  --muted: #526a5b;
+  --border: #ccdccc;
+  --accent: #2e6b44;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #2e6b44 14%, transparent);
+  --announcement-bg: #182b1f;
+  --announcement-text: #f1f5f1;
+  --badge-bg: #2e6b44;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e1ebe1 0%, #fbfdfb 58%, #f1f5f1 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 18px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

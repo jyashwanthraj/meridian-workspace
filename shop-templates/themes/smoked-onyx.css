@@ -1,0 +1,27 @@
+/* Theme: Smoked Onyx (Luxury & Dark · Dark) */
+:root {
+  --bg: #101113;
+  --surface: #181a1d;
+  --surface-alt: #22252a;
+  --text: #eff1f3;
+  --muted: #989fa8;
+  --border: #2d3239;
+  --accent: #cbd5e1;
+  --accent-contrast: #101113;
+  --accent-soft: color-mix(in srgb, #cbd5e1 14%, transparent);
+  --announcement-bg: #cbd5e1;
+  --announcement-text: #101113;
+  --badge-bg: #cbd5e1;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #cbd5e1 18%, transparent), transparent 55%), linear-gradient(160deg, #22252a 0%, #101113 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

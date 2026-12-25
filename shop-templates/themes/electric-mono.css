@@ -1,0 +1,27 @@
+/* Theme: Electric Mono (Bold & Streetwear · Dark) */
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-alt: #1f1f1f;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --border: #ffffff;
+  --accent: #00e5ff;
+  --accent-contrast: #0a0a0a;
+  --accent-soft: color-mix(in srgb, #00e5ff 14%, transparent);
+  --announcement-bg: #00e5ff;
+  --announcement-text: #0a0a0a;
+  --badge-bg: #00e5ff;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #00e5ff 18%, transparent), transparent 55%), linear-gradient(160deg, #1f1f1f 0%, #0a0a0a 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

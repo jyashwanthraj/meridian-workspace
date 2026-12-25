@@ -1,0 +1,27 @@
+/* Theme: Sea Glass (Coastal & Airy · Light) */
+:root {
+  --bg: #f2f8f7;
+  --surface: #fcfffe;
+  --surface-alt: #e1efed;
+  --text: #16302f;
+  --muted: #53706e;
+  --border: #cbe0de;
+  --accent: #0d7377;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #0d7377 14%, transparent);
+  --announcement-bg: #16302f;
+  --announcement-text: #f2f8f7;
+  --badge-bg: #0d7377;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e1efed 0%, #fcfffe 58%, #f2f8f7 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

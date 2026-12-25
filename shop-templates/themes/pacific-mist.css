@@ -1,0 +1,27 @@
+/* Theme: Pacific Mist (Coastal & Airy · Light) */
+:root {
+  --bg: #f2f6f8;
+  --surface: #fbfdfe;
+  --surface-alt: #e2ebef;
+  --text: #1a2b34;
+  --muted: #596d78;
+  --border: #cedbe2;
+  --accent: #2c6975;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #2c6975 14%, transparent);
+  --announcement-bg: #1a2b34;
+  --announcement-text: #f2f6f8;
+  --badge-bg: #2c6975;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e2ebef 0%, #fbfdfe 58%, #f2f6f8 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

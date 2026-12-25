@@ -1,0 +1,27 @@
+/* Theme: Clay Ritual (Beauty & Wellness · Light) */
+:root {
+  --bg: #f6f2ee;
+  --surface: #fdfbf8;
+  --surface-alt: #eae1d9;
+  --text: #28201b;
+  --muted: #6e6056;
+  --border: #dbd0c6;
+  --accent: #945a42;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #945a42 14%, transparent);
+  --announcement-bg: #28201b;
+  --announcement-text: #f6f2ee;
+  --badge-bg: #945a42;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #eae1d9 0%, #fdfbf8 58%, #f6f2ee 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

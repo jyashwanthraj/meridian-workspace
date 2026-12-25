@@ -1,0 +1,27 @@
+/* Theme: Poster Red (Bold & Streetwear · Light) */
+:root {
+  --bg: #fff9f5;
+  --surface: #ffffff;
+  --surface-alt: #ffece2;
+  --text: #141110;
+  --muted: #5b514e;
+  --border: #141110;
+  --accent: #e63946;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #e63946 14%, transparent);
+  --announcement-bg: #141110;
+  --announcement-text: #fff9f5;
+  --badge-bg: #141110;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #ffece2 0%, #ffffff 58%, #fff9f5 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

@@ -3,141 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop Template</title>
-  <link id="themeStylesheet" rel="stylesheet" href="themes/atelier-minimal.css" />
-  <link rel="stylesheet" href="base.css" />
+  <title>100 Free Storefront Templates — Meridian Workspace</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111115;
+      --panel-2: #17171d;
+      --border: #25252e;
+      --border-strong: #343440;
+      --text: #f4f4f5;
+      --muted: #9898a6;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1320px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+    }
+    .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--panel-2); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .hero {
+      padding: 58px 0 38px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 75% 15%, rgba(99, 102, 241, 0.16), transparent 50%);
+    }
+    .eyebrow {
+      display: inline-block; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #a5b4fc; background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(32px, 5vw, 50px);
+      letter-spacing: -0.03em; line-height: 1.08;
+    }
+    .hero p { margin: 0 0 24px; color: var(--muted); max-width: 680px; font-size: 15.5px; }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .controls {
+      padding: 22px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .controls-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .search {
+      width: min(360px, 100%);
+      background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 12px; font-size: 13px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .mode-group { display: flex; gap: 6px; align-items: center; }
+    .pill {
+      border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding-bottom: 56px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+    .preview {
+      height: 152px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .pv-nav {
+      height: 14px; border-radius: 4px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6px;
+    }
+    .pv-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .pv-bar { height: 5px; width: 34px; border-radius: 3px; opacity: 0.4; }
+    .pv-hero {
+      flex: 1; border-radius: 6px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    }
+    .pv-title { height: 8px; width: 65%; border-radius: 3px; }
+    .pv-sub { height: 5px; width: 45%; border-radius: 3px; opacity: 0.45; }
+    .pv-btn { height: 14px; width: 52px; border-radius: 4px; margin-top: 2px; }
+    .pv-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pv-item { height: 26px; border-radius: 5px; }
+
+    .mode-tag {
+      position: absolute; top: 8px; right: 8px;
+      font-family: var(--mono); font-size: 9.5px; text-transform: uppercase;
+      padding: 2px 6px; border-radius: 4px;
+      background: rgba(0, 0, 0, 0.55); color: #fff; backdrop-filter: blur(4px);
+    }
+
+    .card-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+    .card-cat { font-size: 11px; color: var(--muted); }
+    .card-actions {
+      margin-top: 8px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px;
+    }
+    .mini-btn {
+      padding: 6px 9px; font-size: 11.5px; font-weight: 500;
+      border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+      text-align: center; cursor: pointer; transition: all 0.12s ease;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: #fff; }
+    .mini-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .mini-btn.primary:hover { background: var(--accent-hover); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <div class="announcement" id="announcementBar" hidden></div>
-
-  <div class="theme-bar" id="themeBar" hidden>
-    <div class="container theme-bar-inner">
-      <span class="theme-bar-label">Preview Theme</span>
-      <div class="theme-pills" id="themePills"></div>
-    </div>
-  </div>
-
-  <header class="site-header">
+  <header>
     <div class="container header-inner">
-      <a class="brand-link" href="#top" id="brandLink">
-        <img class="brand-logo" id="brandLogo" alt="Shop logo" hidden />
-        <span class="brand-wordmark" id="brandName">Shop</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#catalog">Collection</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="cart-btn" id="openCartBtn" type="button">
-        Cart <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <span>100 Shop Templates</span>
+      </div>
+      <div class="head-actions">
+        <a class="btn" href="GUIDE.md">Setup Guide (.md)</a>
+        <a class="btn" href="storefront.html">Live Storefront</a>
+        <a class="btn btn-primary" href="downloads/all-100-themes.zip" download>Download All 100 (.zip)</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow" id="heroEyebrow"></span>
-          <h1 id="heroHeadline"></h1>
-          <p id="heroDescription"></p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalog" id="heroPrimaryCta">Shop Collection</a>
-            <a class="btn btn-secondary" href="#about" id="heroSecondaryCta">Our Story</a>
-          </div>
-        </div>
-        <div class="hero-showcase">
-          <img id="heroImage" alt="Featured item" />
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Free · Open · Zero Build Step</span>
+      <h1>100 Ready-to-Use Shop Templates</h1>
+      <p>
+        Preview 100 professionally tuned storefront themes across 10 collections. Every download is a complete standalone website — just drop your logo, <code>shop.json</code>, and product photos inside <code>resources/</code> and publish free on GitHub Pages, Netlify, or Vercel.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="downloads/all-100-themes.zip" download>Download Full 100-Theme Pack</a>
+        <a class="btn" href="GUIDE.md">Read Full Setup Guide</a>
+        <a class="btn" href="storefront.html?theme=atelier-minimal">Open Interactive Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="controls">
+      <div class="controls-top">
+        <input class="search" id="search" type="search" placeholder="Search 100 themes (e.g. noir, matcha, cobalt, bakery)..." />
+        <div class="mode-group">
+          <span id="countLabel" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px;">100 themes</span>
+          <button class="pill active" data-mode="all">All</button>
+          <button class="pill" data-mode="light">Light</button>
+          <button class="pill" data-mode="dark">Dark</button>
         </div>
       </div>
+      <div class="cat-bar" id="catBar"></div>
     </section>
 
-    <section class="section" id="catalog">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Collection</h2>
-            <p class="section-sub" id="catalogCount"></p>
-          </div>
-        </div>
+    <section class="grid" id="grid"></section>
 
-        <div class="toolbar">
-          <div class="cat-pills" id="categoryPills"></div>
-          <input class="search-input" id="searchInput" type="search" placeholder="Search items..." />
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-      </div>
-    </section>
-
-    <section class="about-band" id="about">
-      <div class="container about-inner">
-        <h2 id="aboutTitle"></h2>
-        <p id="aboutText"></p>
-      </div>
-    </section>
+    <footer>
+      <span>Meridian Workspace · Free static storefront templates (MIT / open to use &amp; customize)</span>
+      <span><a href="GUIDE.md" style="text-decoration:underline;">GUIDE.md</a> · <a href="https://github.com/jyashwanthraj/meridian-workspace" style="text-decoration:underline;">GitHub Repo</a></span>
+    </footer>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4 id="footerName">Shop</h4>
-          <p id="footerTagline"></p>
-        </div>
-        <div class="footer-col">
-          <h4>Visit &amp; Contact</h4>
-          <p id="footerAddress"></p>
-          <p id="footerHours"></p>
-          <a id="footerEmail"></a>
-          <a id="footerPhone"></a>
-        </div>
-        <div class="footer-col">
-          <h4>Follow</h4>
-          <div id="footerSocial"></div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span id="footerCopy"></span>
-        <span>Powered by local <code>resources/</code> folder · 5 switchable themes</span>
-      </div>
-    </div>
-  </footer>
+  <script>
+    const state = { themes: [], category: "All", mode: "all", search: "" };
+    const $ = (id) => document.getElementById(id);
 
-  <div class="overlay" id="overlay"></div>
+    function renderCategories() {
+      const cats = ["All", ...new Set(state.themes.map((t) => t.category))];
+      const bar = $("catBar");
+      bar.innerHTML = "";
+      for (const cat of cats) {
+        const btn = document.createElement("button");
+        btn.className = `pill${state.category === cat ? " active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderCategories();
+          renderGrid();
+        });
+        bar.appendChild(btn);
+      }
+    }
 
-  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
-    <div class="drawer-head">
-      <h3>Your Cart</h3>
-      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close cart">&times;</button>
-    </div>
-    <div class="drawer-body" id="cartItems"></div>
-    <div class="drawer-foot">
-      <div class="subtotal-row">
-        <span>Subtotal</span>
-        <span id="cartSubtotal">$0.00</span>
-      </div>
-      <button class="btn btn-primary" id="copyOrderBtn" type="button">Copy Order Summary</button>
-      <a class="btn btn-secondary" id="whatsappBtn" target="_blank" rel="noopener" hidden>Order via WhatsApp</a>
-    </div>
-  </aside>
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.themes.filter((t) => {
+        if (state.category !== "All" && t.category !== state.category) return false;
+        if (state.mode !== "all" && t.mode !== state.mode) return false;
+        if (q && !`${t.name} ${t.id} ${t.category} ${t.mode}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      $("countLabel").textContent = `${filtered.length} theme${filtered.length === 1 ? "" : "s"}`;
+      const grid = $("grid");
+      grid.innerHTML = "";
+      for (const t of filtered) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="preview" style="background:${t.bg};">
+            <span class="mode-tag">${t.mode}</span>
+            <div class="pv-nav" style="background:${t.surface};">
+              <span class="pv-dot" style="background:${t.accent};"></span>
+              <span class="pv-bar" style="background:${t.text};"></span>
+            </div>
+            <div class="pv-hero" style="background:${t.surfaceAlt};">
+              <div class="pv-title" style="background:${t.text};"></div>
+              <div class="pv-sub" style="background:${t.text};"></div>
+              <div class="pv-btn" style="background:${t.accent};"></div>
+            </div>
+            <div class="pv-row">
+              <div class="pv-item" style="background:${t.surface};"></div>
+              <div class="pv-item" style="background:${t.surface};"></div>
+              <div class="pv-item" style="background:${t.surface};"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <span>${t.name}</span>
+              <span class="swatch" style="background:${t.accent};" title="${t.accent}"></span>
+            </div>
+            <div class="card-cat">${t.category} · <code>${t.id}</code></div>
+            <div class="card-actions">
+              <a class="mini-btn primary" href="storefront.html?theme=${t.id}">Preview</a>
+              <a class="mini-btn" href="${t.zip}" download title="Download ready-to-use website ZIP">ZIP</a>
+              <a class="mini-btn" href="${t.css}" download title="Download theme CSS only">CSS</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+    }
 
-  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true">
-    <img id="modalImg" alt="" />
-    <div class="modal-body">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="product-cat" id="modalCat"></span>
-        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
-      </div>
-      <h3 id="modalTitle"></h3>
-      <div class="price" id="modalPrice"></div>
-      <p id="modalDesc"></p>
-      <button class="btn btn-primary" id="modalAddBtn" type="button">Add to Cart</button>
-    </div>
-  </div>
+    $("search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        renderGrid();
+      });
+    });
 
-  <div class="toast" id="toast"></div>
-
-  <script src="app.js"></script>
+    fetch("resources/themes.json")
+      .then((r) => r.json())
+      .then((data) => {
+        state.themes = data;
+        renderCategories();
+        renderGrid();
+      });
+  </script>
 </body>
 </html>

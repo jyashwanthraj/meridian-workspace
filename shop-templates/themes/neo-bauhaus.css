@@ -1,0 +1,27 @@
+/* Theme: Neo Bauhaus (Bold & Streetwear · Light) */
+:root {
+  --bg: #f7f3e8;
+  --surface: #fffdf7;
+  --surface-alt: #ebe5d3;
+  --text: #121212;
+  --muted: #54514a;
+  --border: #121212;
+  --accent: #0055ff;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #0055ff 14%, transparent);
+  --announcement-bg: #121212;
+  --announcement-text: #f7f3e8;
+  --badge-bg: #eab308;
+  --badge-text: #121212;
+  --hero-gradient: linear-gradient(135deg, #ebe5d3 0%, #fffdf7 58%, #f7f3e8 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

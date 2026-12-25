@@ -6,7 +6,7 @@ import json
 import sqlite3
 from contextlib import closing
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from src.utils.models import SimulationReport
@@ -29,7 +29,8 @@ def render_markdown_report(report: SimulationReport) -> str:
         f"- **Affected tables ({len(report.affected_tables)}):** "
         + ", ".join(f"`{t}`" for t in report.affected_tables),
         f"- **Total partitions:** {report.total_partitions}",
-        f"- **Total raw / effective GB:** {report.total_size_gb:.2f} GB / {report.total_effective_gb:.2f} GB",
+        f"- **Total raw / effective GB:** {report.total_size_gb:.2f} GB / "
+        f"{report.total_effective_gb:.2f} GB",
         f"- **Total rows:** {report.total_rows:,}",
         f"- **Estimated cost:** ${report.total_cost_usd:.2f}",
         "",
@@ -46,7 +47,7 @@ def render_markdown_report(report: SimulationReport) -> str:
             f"- **p50 / p95 / max:** {report.skew.p50_gb:.2f} GB / "
             f"{report.skew.p95_gb:.2f} GB / {report.skew.max_gb:.2f} GB "
             f"(p95/p50 = {report.skew.p95_to_p50_ratio:.2f}x)",
-            f"- **Hot partitions:** "
+            "- **Hot partitions:** "
             + (", ".join(f"`{h}`" for h in report.skew.hot_partitions[:5]) or "None"),
             "",
             "## Execution Plan Comparison",
@@ -54,11 +55,13 @@ def render_markdown_report(report: SimulationReport) -> str:
             "| Strategy | Workers | Waves | Wall Time | Peak Wave GB | OOM Risk | Est. Cost |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
             f"| `{report.naive_plan.strategy}` | {report.naive_plan.workers} | "
-            f"{len(report.naive_plan.waves)} | {report.naive_plan.total_wall_seconds / 60:.1f} min | "
+            f"{len(report.naive_plan.waves)} | "
+            f"{report.naive_plan.total_wall_seconds / 60:.1f} min | "
             f"{report.naive_plan.peak_wave_gb:.2f} | {report.naive_plan.oom_partitions} | "
             f"${report.naive_plan.total_cost_usd:.2f} |",
             f"| `{report.optimized_plan.strategy}` | {report.optimized_plan.workers} | "
-            f"{len(report.optimized_plan.waves)} | {report.optimized_plan.total_wall_seconds / 60:.1f} min | "
+            f"{len(report.optimized_plan.waves)} | "
+            f"{report.optimized_plan.total_wall_seconds / 60:.1f} min | "
             f"{report.optimized_plan.peak_wave_gb:.2f} | {report.optimized_plan.oom_partitions} | "
             f"${report.optimized_plan.total_cost_usd:.2f} |",
             "",
@@ -101,7 +104,7 @@ def _init_db(conn: sqlite3.Connection) -> None:
 def record_audit_run(report: SimulationReport, db_path: Path) -> None:
     """Idempotently upsert a simulation run into the SQLite audit ledger."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     with closing(sqlite3.connect(db_path)) as conn:
         _init_db(conn)
         conn.execute(

@@ -86,7 +86,9 @@ def validate_partition_stats(
             unknown_tables.add(stat.table)
 
         if math.isnan(stat.size_gb) or math.isinf(stat.size_gb) or stat.size_gb < 0:
-            errors.append(f"Invalid size_gb={stat.size_gb} for '{stat.table}@{stat.partition_date}'.")
+            errors.append(
+                f"Invalid size_gb={stat.size_gb} for '{stat.table}@{stat.partition_date}'."
+            )
         if stat.row_count < 0:
             errors.append(
                 f"Invalid row_count={stat.row_count} for '{stat.table}@{stat.partition_date}'."

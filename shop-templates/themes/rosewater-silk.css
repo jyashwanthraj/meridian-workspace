@@ -1,0 +1,27 @@
+/* Theme: Rosewater Silk (Beauty & Wellness · Light) */
+:root {
+  --bg: #fbf5f6;
+  --surface: #fffdfd;
+  --surface-alt: #f3e5e8;
+  --text: #2d1d21;
+  --muted: #785e64;
+  --border: #e7d2d7;
+  --accent: #a85269;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #a85269 14%, transparent);
+  --announcement-bg: #2d1d21;
+  --announcement-text: #fbf5f6;
+  --badge-bg: #a85269;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f3e5e8 0%, #fffdfd 58%, #fbf5f6 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

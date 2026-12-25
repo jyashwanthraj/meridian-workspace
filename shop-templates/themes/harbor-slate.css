@@ -1,0 +1,27 @@
+/* Theme: Harbor Slate (Coastal & Airy · Light) */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface-alt: #e4e8ee;
+  --text: #1d2733;
+  --muted: #5b6778;
+  --border: #cfd6e0;
+  --accent: #335c81;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #335c81 14%, transparent);
+  --announcement-bg: #1d2733;
+  --announcement-text: #f2f4f7;
+  --badge-bg: #335c81;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e4e8ee 0%, #ffffff 58%, #f2f4f7 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

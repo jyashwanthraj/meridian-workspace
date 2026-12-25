@@ -1,0 +1,27 @@
+/* Theme: Acid Lime (Bold & Streetwear · Dark) */
+:root {
+  --bg: #0b0d0a;
+  --surface: #141712;
+  --surface-alt: #1e221b;
+  --text: #f4f7f0;
+  --muted: #9aa393;
+  --border: #c8ff3c;
+  --accent: #c8ff3c;
+  --accent-contrast: #0b0d0a;
+  --accent-soft: color-mix(in srgb, #c8ff3c 14%, transparent);
+  --announcement-bg: #c8ff3c;
+  --announcement-text: #0b0d0a;
+  --badge-bg: #c8ff3c;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #c8ff3c 18%, transparent), transparent 55%), linear-gradient(160deg, #1e221b 0%, #0b0d0a 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

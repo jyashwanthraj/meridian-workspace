@@ -11,10 +11,14 @@ from src.utils.models import AffectedPartition, SimulationPolicy
 class TestOptimizer(unittest.TestCase):
     def setUp(self) -> None:
         self.parts = [
-            AffectedPartition("a", "bronze", f"2026-12-0{i}", 5.0, 100, 5.0, 10.0, 20.0, 0.5, False, 0)
+            AffectedPartition(
+                "a", "bronze", f"2026-12-0{i}", 5.0, 100, 5.0, 10.0, 20.0, 0.5, False, 0
+            )
             for i in range(1, 5)
         ] + [
-            AffectedPartition("b", "silver", f"2026-12-0{i}", 12.0, 200, 18.0, 24.0, 60.0, 1.0, False, 1)
+            AffectedPartition(
+                "b", "silver", f"2026-12-0{i}", 12.0, 200, 18.0, 24.0, 60.0, 1.0, False, 1
+            )
             for i in range(1, 5)
         ]
 
@@ -42,11 +46,15 @@ class TestOptimizer(unittest.TestCase):
             max_depth_seen = depth
 
     def test_oversized_partition_isolated(self) -> None:
-        huge = AffectedPartition("b", "silver", "2026-12-09", 99.0, 999, 99.0, 150.0, 400.0, 9.0, True, 1)
+        huge = AffectedPartition(
+            "b", "silver", "2026-12-09", 99.0, 999, 99.0, 150.0, 400.0, 9.0, True, 1
+        )
         opt = build_optimized_plan(
             [huge] + self.parts[:2], ["a", "b"], SimulationPolicy(workers=4, max_wave_gb=40.0)
         )
-        huge_waves = [w for w in opt.waves if any(p.partition_date == "2026-12-09" for p in w.partitions)]
+        huge_waves = [
+            w for w in opt.waves if any(p.partition_date == "2026-12-09" for p in w.partitions)
+        ]
         self.assertEqual(len(huge_waves), 1)
         self.assertEqual(len(huge_waves[0].partitions), 1)
 

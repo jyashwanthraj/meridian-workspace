@@ -1,0 +1,27 @@
+/* Theme: Cobalt Drop (Bold & Streetwear · Light) */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #e8edf5;
+  --text: #0a0e1a;
+  --muted: #4a5168;
+  --border: #0a0e1a;
+  --accent: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #1d4ed8 14%, transparent);
+  --announcement-bg: #0a0e1a;
+  --announcement-text: #f4f6fa;
+  --badge-bg: #1d4ed8;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e8edf5 0%, #ffffff 58%, #f4f6fa 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

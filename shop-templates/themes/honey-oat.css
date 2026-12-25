@@ -1,0 +1,27 @@
+/* Theme: Honey Oat (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #faf6ec;
+  --surface: #fffdf7;
+  --surface-alt: #f2e9d3;
+  --text: #2c2414;
+  --muted: #71654d;
+  --border: #e3d6b8;
+  --accent: #b37c1c;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #b37c1c 14%, transparent);
+  --announcement-bg: #2c2414;
+  --announcement-text: #faf6ec;
+  --badge-bg: #b37c1c;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f2e9d3 0%, #fffdf7 58%, #faf6ec 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

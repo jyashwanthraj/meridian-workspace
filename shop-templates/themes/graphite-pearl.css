@@ -1,0 +1,27 @@
+/* Theme: Graphite Pearl (Luxury & Dark · Dark) */
+:root {
+  --bg: #121316;
+  --surface: #1b1d22;
+  --surface-alt: #24272e;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #30343d;
+  --accent: #e5e7eb;
+  --accent-contrast: #121316;
+  --accent-soft: color-mix(in srgb, #e5e7eb 14%, transparent);
+  --announcement-bg: #e5e7eb;
+  --announcement-text: #121316;
+  --badge-bg: #e5e7eb;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #e5e7eb 18%, transparent), transparent 55%), linear-gradient(160deg, #24272e 0%, #121316 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

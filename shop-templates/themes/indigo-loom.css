@@ -1,0 +1,27 @@
+/* Theme: Indigo Loom (Fashion & Heritage · Light) */
+:root {
+  --bg: #f2f4f8;
+  --surface: #fdfeff;
+  --surface-alt: #e2e6f0;
+  --text: #171d30;
+  --muted: #555d78;
+  --border: #cbd2e3;
+  --accent: #2c3e75;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #2c3e75 14%, transparent);
+  --announcement-bg: #171d30;
+  --announcement-text: #f2f4f8;
+  --badge-bg: #2c3e75;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e2e6f0 0%, #fdfeff 58%, #f2f4f8 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 4px;
+  --radius-btn: 2px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.07em;
+}

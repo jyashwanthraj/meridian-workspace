@@ -1,0 +1,27 @@
+/* Theme: Sage Garden (Botanical & Organic · Light) */
+:root {
+  --bg: #f3f6f2;
+  --surface: #fcfdfb;
+  --surface-alt: #e5ece3;
+  --text: #1e2e24;
+  --muted: #586b5e;
+  --border: #d1ddd0;
+  --accent: #4f7359;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #4f7359 14%, transparent);
+  --announcement-bg: #1e2e24;
+  --announcement-text: #f3f6f2;
+  --badge-bg: #4f7359;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e5ece3 0%, #fcfdfb 58%, #f3f6f2 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 18px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

@@ -1,0 +1,27 @@
+/* Theme: Copper Circuit (Tech & Gadgets · Dark) */
+:root {
+  --bg: #0d0c0b;
+  --surface: #161412;
+  --surface-alt: #201d19;
+  --text: #f4efe9;
+  --muted: #a3988c;
+  --border: #322c26;
+  --accent: #f97316;
+  --accent-contrast: #0d0c0b;
+  --accent-soft: color-mix(in srgb, #f97316 14%, transparent);
+  --announcement-bg: #f97316;
+  --announcement-text: #0d0c0b;
+  --badge-bg: #f97316;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #f97316 18%, transparent), transparent 55%), linear-gradient(160deg, #201d19 0%, #0d0c0b 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

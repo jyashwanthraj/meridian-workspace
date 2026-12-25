@@ -1,0 +1,27 @@
+/* Theme: Bistro Burgundy (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #faf5f4;
+  --surface: #fffcfc;
+  --surface-alt: #f2e5e3;
+  --text: #2a1718;
+  --muted: #73585a;
+  --border: #e4d1ce;
+  --accent: #7c2632;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #7c2632 14%, transparent);
+  --announcement-bg: #2a1718;
+  --announcement-text: #faf5f4;
+  --badge-bg: #7c2632;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f2e5e3 0%, #fffcfc 58%, #faf5f4 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

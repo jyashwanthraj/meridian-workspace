@@ -1,0 +1,27 @@
+/* Theme: Silicon Slate (Tech & Gadgets · Dark) */
+:root {
+  --bg: #090b10;
+  --surface: #11151d;
+  --surface-alt: #181e29;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #252e3d;
+  --accent: #38bdf8;
+  --accent-contrast: #090b10;
+  --accent-soft: color-mix(in srgb, #38bdf8 14%, transparent);
+  --announcement-bg: #38bdf8;
+  --announcement-text: #090b10;
+  --badge-bg: #38bdf8;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #38bdf8 18%, transparent), transparent 55%), linear-gradient(160deg, #181e29 0%, #090b10 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

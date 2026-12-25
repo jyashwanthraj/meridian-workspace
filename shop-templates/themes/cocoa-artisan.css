@@ -1,0 +1,27 @@
+/* Theme: Cocoa Artisan (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #f5f0ec;
+  --surface: #fdfaf7;
+  --surface-alt: #e8ded6;
+  --text: #291b14;
+  --muted: #6f5b51;
+  --border: #d9cbc0;
+  --accent: #6c3f26;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #6c3f26 14%, transparent);
+  --announcement-bg: #291b14;
+  --announcement-text: #f5f0ec;
+  --badge-bg: #6c3f26;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e8ded6 0%, #fdfaf7 58%, #f5f0ec 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

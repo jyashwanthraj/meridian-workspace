@@ -1,0 +1,27 @@
+/* Theme: Saffron Silk (Fashion & Heritage · Light) */
+:root {
+  --bg: #fbf6ee;
+  --surface: #fffdf9;
+  --surface-alt: #f2e7d3;
+  --text: #291e12;
+  --muted: #725e47;
+  --border: #e3d3b8;
+  --accent: #b45309;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #b45309 14%, transparent);
+  --announcement-bg: #291e12;
+  --announcement-text: #fbf6ee;
+  --badge-bg: #b45309;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f2e7d3 0%, #fffdf9 58%, #fbf6ee 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 4px;
+  --radius-btn: 2px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.07em;
+}

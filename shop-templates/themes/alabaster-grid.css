@@ -1,0 +1,27 @@
+/* Theme: Alabaster Grid (Minimal & Editorial · Light) */
+:root {
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --surface-alt: #ededf2;
+  --text: #1c1e24;
+  --muted: #636773;
+  --border: #dddfe8;
+  --accent: #2d3345;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #2d3345 14%, transparent);
+  --announcement-bg: #1c1e24;
+  --announcement-text: #f6f6f8;
+  --badge-bg: #2d3345;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #ededf2 0%, #ffffff 58%, #f6f6f8 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.08em;
+}

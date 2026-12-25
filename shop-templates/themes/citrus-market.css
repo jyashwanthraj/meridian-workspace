@@ -1,0 +1,27 @@
+/* Theme: Citrus Market (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #fdfaf2;
+  --surface: #ffffff;
+  --surface-alt: #f7edd7;
+  --text: #232116;
+  --muted: #6c6851;
+  --border: #e8dbb9;
+  --accent: #d97706;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #d97706 14%, transparent);
+  --announcement-bg: #232116;
+  --announcement-text: #fdfaf2;
+  --badge-bg: #15803d;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f7edd7 0%, #ffffff 58%, #fdfaf2 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

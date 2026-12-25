@@ -1,31 +1,18 @@
-# Shop Templates — 5-Theme Static Storefront
+# Shop Templates — 100 Free Static Storefront Themes
 
-A zero-build, professional static storefront template designed so any shop owner can drop their **logo**, **shop details**, and **product images** into the `resources/` folder and publish anywhere (GitHub Pages, Netlify, Vercel, S3, Cloudflare Pages).
+A free, zero-build collection of **100 ready-to-use storefront templates** across **10 curated collections**. Drop your **logo**, **shop info**, and **product images** into `resources/` and deploy anywhere in minutes.
 
-## Included Themes (`themes/`)
-1. **`atelier-minimal`** — Luxury light editorial (warm ivory, serif headings, sharp details)
-2. **`noir-luxe`** — Deep obsidian & champagne gold dark boutique
-3. **`botanical-fresh`** — Organic sage green, cream & terracotta natural-goods vibe
-4. **`bold-studio`** — High-contrast Swiss modern / streetwear & studio drops
-5. **`coastal-calm`** — Airy slate blue, sand & crisp white lifestyle storefront
+* **Live Gallery & Downloads:** https://jyashwanthraj.github.io/meridian-workspace/
+* **Full Setup & Hosting Guide:** [GUIDE.md](GUIDE.md)
 
-## 3-Step Shop Setup
-
-1. **Replace your logo:** drop your logo at `resources/logo.svg` (or `.png` and update `"logo"` in `resources/shop.json`).
-2. **Edit shop info:** update `resources/shop.json` (shop name, tagline, `defaultTheme`, currency, contact, hours, WhatsApp number, set `"showThemeSwitcher": false` before going live).
-3. **Add your items & photos:** put product images inside `resources/images/` and list them in `resources/items.json`.
-
-## Preview Locally
+## Quick Preview Locally
 
 ```bash
 cd shop-templates
-python3 -m http.server 8000
+python3 generate_themes.py   # regenerates all 100 CSS themes + resources/themes.json
+python3 build.py             # validates resources/, builds dist/ + 100 ZIP kits
+python3 -m http.server 8000 --directory dist
 ```
-Open `http://127.0.0.1:8000` and switch between all 5 themes using the top preview bar.
+Open `http://127.0.0.1:8000` to browse all 100 themes, preview any theme live, and download individual ZIPs or the complete 100-theme pack.
 
-## Validate & Bundle for Deployment
-
-```bash
-python3 build.py
-```
-This verifies that all theme names, logo paths, item IDs, prices, and image files exist, then outputs a clean deployable site into `dist/`.
+See [GUIDE.md](GUIDE.md) for customization details (`resources/shop.json`, `resources/items.json`, `resources/logo.svg`, WhatsApp checkout) and free deployment steps for GitHub Pages, Netlify, Vercel, and Cloudflare Pages.

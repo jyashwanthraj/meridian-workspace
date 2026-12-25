@@ -1,0 +1,27 @@
+/* Theme: Chrome Block (Bold & Streetwear · Light) */
+:root {
+  --bg: #f0f1f3;
+  --surface: #ffffff;
+  --surface-alt: #e3e5ea;
+  --text: #0d0f14;
+  --muted: #4f5563;
+  --border: #0d0f14;
+  --accent: #0d0f14;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #0d0f14 14%, transparent);
+  --announcement-bg: #0d0f14;
+  --announcement-text: #f0f1f3;
+  --badge-bg: #2563eb;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e3e5ea 0%, #ffffff 58%, #f0f1f3 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

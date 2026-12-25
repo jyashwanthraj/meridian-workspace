@@ -1,0 +1,27 @@
+/* Theme: Concrete Orange (Bold & Streetwear · Light) */
+:root {
+  --bg: #eaeae6;
+  --surface: #f7f7f4;
+  --surface-alt: #dfdfd8;
+  --text: #141414;
+  --muted: #545450;
+  --border: #141414;
+  --accent: #ea580c;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #ea580c 14%, transparent);
+  --announcement-bg: #141414;
+  --announcement-text: #eaeae6;
+  --badge-bg: #ea580c;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #dfdfd8 0%, #f7f7f4 58%, #eaeae6 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --shadow-card: 4px 4px 0px #0a0a0a;
+  --shadow-hover: 7px 7px 0px #0a0a0a;
+  --border-width: 1.5px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.09em;
+}

@@ -1,0 +1,27 @@
+/* Theme: Terracotta Leaf (Botanical & Organic · Light) */
+:root {
+  --bg: #f8f3ee;
+  --surface: #fffcf9;
+  --surface-alt: #efe4d9;
+  --text: #2f221b;
+  --muted: #755f52;
+  --border: #e2d2c3;
+  --accent: #b85d3b;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #b85d3b 14%, transparent);
+  --announcement-bg: #2f221b;
+  --announcement-text: #f8f3ee;
+  --badge-bg: #3e5f47;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #efe4d9 0%, #fffcf9 58%, #f8f3ee 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 18px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

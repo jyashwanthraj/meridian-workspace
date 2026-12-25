@@ -1,0 +1,27 @@
+/* Theme: Espresso Bar (Cafe, Bakery & Food · Dark) */
+:root {
+  --bg: #14100d;
+  --surface: #1e1813;
+  --surface-alt: #29211a;
+  --text: #f5eee6;
+  --muted: #aa9888;
+  --border: #3b2f26;
+  --accent: #d48d4e;
+  --accent-contrast: #14100d;
+  --accent-soft: color-mix(in srgb, #d48d4e 14%, transparent);
+  --announcement-bg: #d48d4e;
+  --announcement-text: #14100d;
+  --badge-bg: #d48d4e;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #d48d4e 18%, transparent), transparent 55%), linear-gradient(160deg, #29211a 0%, #14100d 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

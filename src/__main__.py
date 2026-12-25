@@ -33,13 +33,19 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    gen = sub.add_parser("generate", help="Generate sample medallion DAG and skewed partition stats.")
+    gen = sub.add_parser(
+        "generate",
+        help="Generate sample medallion DAG and skewed partition stats.",
+    )
     gen.add_argument("--out-dir", type=Path, default=DEFAULT_SAMPLES)
     gen.add_argument("--days", type=int, default=30)
     gen.add_argument("--start-date", default="2026-12-01")
     gen.add_argument("--seed", type=int, default=42)
 
-    sim = sub.add_parser("simulate", help="Simulate backfill blast radius and emit optimal wave plan.")
+    sim = sub.add_parser(
+        "simulate",
+        help="Simulate backfill blast radius and emit optimal wave plan.",
+    )
     sim.add_argument("--dag", type=Path, default=DEFAULT_SAMPLES / "pipeline_dag.json")
     sim.add_argument("--stats", type=Path, default=DEFAULT_SAMPLES / "partition_stats.csv")
     sim.add_argument("--table", required=True, help="Trigger table name")

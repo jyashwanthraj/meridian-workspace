@@ -1,0 +1,27 @@
+/* Theme: Quantum Violet (Tech & Gadgets · Dark) */
+:root {
+  --bg: #090910;
+  --surface: #12121d;
+  --surface-alt: #1a1a2a;
+  --text: #f4f3ff;
+  --muted: #9b96b8;
+  --border: #2c2a44;
+  --accent: #818cf8;
+  --accent-contrast: #090910;
+  --accent-soft: color-mix(in srgb, #818cf8 14%, transparent);
+  --announcement-bg: #818cf8;
+  --announcement-text: #090910;
+  --badge-bg: #818cf8;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #818cf8 18%, transparent), transparent 55%), linear-gradient(160deg, #1a1a2a 0%, #090910 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

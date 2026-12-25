@@ -15,7 +15,7 @@ def generate_sample_catalog(
     output_dir: Path,
     *,
     num_days: int = 30,
-    start_date: str = "2026-12-01",
+    start_date: str = "2026-12-01",  
     seed: int = 42,
 ) -> tuple[Path, Path]:
     """Generate a realistic, skewed medallion DAG spec and partition stats catalog."""

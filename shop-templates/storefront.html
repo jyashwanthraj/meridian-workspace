@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Storefront Preview</title>
+  <link id="themeStylesheet" rel="stylesheet" href="themes/atelier-minimal.css" />
+  <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+  <div class="announcement" id="announcementBar" hidden></div>
+
+  <div class="theme-bar" id="themeBar" hidden>
+    <div class="container theme-bar-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a href="index.html" class="theme-pill" style="text-decoration:none;">← All 100 Templates</a>
+        <span class="theme-bar-label">Switch Theme</span>
+        <select id="themeSelect" aria-label="Choose theme" style="padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;"></select>
+      </div>
+      <div class="theme-pills" id="quickDownloadWrap">
+        <a class="theme-pill" id="downloadActiveZip" download>Download ZIP</a>
+        <a class="theme-pill" id="downloadActiveCss" download>Download CSS</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" id="brandLink">
+        <img class="brand-logo" id="brandLogo" alt="Shop logo" hidden />
+        <span class="brand-wordmark" id="brandName">Shop</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" id="heroEyebrow"></span>
+          <h1 id="heroHeadline"></h1>
+          <p id="heroDescription"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog" id="heroPrimaryCta">Shop Collection</a>
+            <a class="btn btn-secondary" href="#about" id="heroSecondaryCta">Our Story</a>
+          </div>
+        </div>
+        <div class="hero-showcase">
+          <img id="heroImage" alt="Featured item" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Collection</h2>
+            <p class="section-sub" id="catalogCount"></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="cat-pills" id="categoryPills"></div>
+          <input class="search-input" id="searchInput" type="search" placeholder="Search items..." />
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="container about-inner">
+        <h2 id="aboutTitle"></h2>
+        <p id="aboutText"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 id="footerName">Shop</h4>
+          <p id="footerTagline"></p>
+        </div>
+        <div class="footer-col">
+          <h4>Visit &amp; Contact</h4>
+          <p id="footerAddress"></p>
+          <p id="footerHours"></p>
+          <a id="footerEmail"></a>
+          <a id="footerPhone"></a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <div id="footerSocial"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopy"></span>
+        <span>Free static template · Customize in <code>resources/</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" id="copyOrderBtn" type="button">Copy Order Summary</button>
+      <a class="btn btn-secondary" id="whatsappBtn" target="_blank" rel="noopener" hidden>Order via WhatsApp</a>
+    </div>
+  </aside>
+
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true">
+    <img id="modalImg" alt="" />
+    <div class="modal-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="product-cat" id="modalCat"></span>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <h3 id="modalTitle"></h3>
+      <div class="price" id="modalPrice"></div>
+      <p id="modalDesc"></p>
+      <button class="btn btn-primary" id="modalAddBtn" type="button">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

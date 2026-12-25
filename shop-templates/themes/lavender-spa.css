@@ -1,0 +1,27 @@
+/* Theme: Lavender Spa (Beauty & Wellness · Light) */
+:root {
+  --bg: #f6f4fa;
+  --surface: #fdfcff;
+  --surface-alt: #ebe6f4;
+  --text: #231e30;
+  --muted: #685f7a;
+  --border: #d9d2e6;
+  --accent: #6b5099;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #6b5099 14%, transparent);
+  --announcement-bg: #231e30;
+  --announcement-text: #f6f4fa;
+  --badge-bg: #6b5099;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #ebe6f4 0%, #fdfcff 58%, #f6f4fa 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

@@ -1,0 +1,27 @@
+/* Theme: Gallery White (Minimal & Editorial · Light) */
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-alt: #f3f3f3;
+  --text: #111111;
+  --muted: #686868;
+  --border: #e5e5e5;
+  --accent: #111111;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #111111 14%, transparent);
+  --announcement-bg: #111111;
+  --announcement-text: #ffffff;
+  --badge-bg: #111111;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f3f3f3 0%, #fafafa 58%, #ffffff 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.08em;
+}

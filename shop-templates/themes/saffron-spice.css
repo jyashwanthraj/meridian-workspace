@@ -1,0 +1,27 @@
+/* Theme: Saffron Spice (Cafe, Bakery & Food · Light) */
+:root {
+  --bg: #fcf7ee;
+  --surface: #fffdf8;
+  --surface-alt: #f4e8d2;
+  --text: #2d2010;
+  --muted: #766146;
+  --border: #e6d4b3;
+  --accent: #c46d0e;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #c46d0e 14%, transparent);
+  --announcement-bg: #2d2010;
+  --announcement-text: #fcf7ee;
+  --badge-bg: #c46d0e;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f4e8d2 0%, #fffdf8 58%, #fcf7ee 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

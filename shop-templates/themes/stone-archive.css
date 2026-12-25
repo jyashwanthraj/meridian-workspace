@@ -1,0 +1,27 @@
+/* Theme: Stone Archive (Minimal & Editorial · Light) */
+:root {
+  --bg: #f1efeb;
+  --surface: #fbfaf8;
+  --surface-alt: #e6e2da;
+  --text: #22201d;
+  --muted: #6d675f;
+  --border: #d7d1c6;
+  --accent: #4b463e;
+  --accent-contrast: #fbfaf8;
+  --accent-soft: color-mix(in srgb, #4b463e 14%, transparent);
+  --announcement-bg: #22201d;
+  --announcement-text: #f1efeb;
+  --badge-bg: #4b463e;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e6e2da 0%, #fbfaf8 58%, #f1efeb 100%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: uppercase;
+  --btn-tracking: 0.08em;
+}

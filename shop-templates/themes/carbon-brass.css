@@ -1,0 +1,27 @@
+/* Theme: Carbon Brass (Luxury & Dark · Dark) */
+:root {
+  --bg: #111110;
+  --surface: #1a1917;
+  --surface-alt: #24221e;
+  --text: #f4f1ea;
+  --muted: #a19a8c;
+  --border: #322f29;
+  --accent: #c99a51;
+  --accent-contrast: #111110;
+  --accent-soft: color-mix(in srgb, #c99a51 14%, transparent);
+  --announcement-bg: #c99a51;
+  --announcement-text: #111110;
+  --badge-bg: #c99a51;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #c99a51 18%, transparent), transparent 55%), linear-gradient(160deg, #24221e 0%, #111110 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}

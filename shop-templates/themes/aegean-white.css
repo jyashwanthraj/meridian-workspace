@@ -1,0 +1,27 @@
+/* Theme: Aegean White (Coastal & Airy · Light) */
+:root {
+  --bg: #f7fafd;
+  --surface: #ffffff;
+  --surface-alt: #e7f0f9;
+  --text: #13293d;
+  --muted: #516b82;
+  --border: #d0dfec;
+  --accent: #0284c7;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #0284c7 14%, transparent);
+  --announcement-bg: #13293d;
+  --announcement-text: #f7fafd;
+  --badge-bg: #0284c7;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e7f0f9 0%, #ffffff 58%, #f7fafd 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

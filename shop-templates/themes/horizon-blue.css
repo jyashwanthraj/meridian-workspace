@@ -1,0 +1,27 @@
+/* Theme: Horizon Blue (Coastal & Airy · Light) */
+:root {
+  --bg: #f3f7fc;
+  --surface: #ffffff;
+  --surface-alt: #e4edf8;
+  --text: #162a42;
+  --muted: #556c87;
+  --border: #cedced;
+  --accent: #1d5fa7;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #1d5fa7 14%, transparent);
+  --announcement-bg: #162a42;
+  --announcement-text: #f3f7fc;
+  --badge-bg: #1d5fa7;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #e4edf8 0%, #ffffff 58%, #f3f7fc 100%);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.01em;
+}

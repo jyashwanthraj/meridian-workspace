@@ -1,0 +1,27 @@
+/* Theme: Blush Mineral (Beauty & Wellness · Light) */
+:root {
+  --bg: #faf4f2;
+  --surface: #fffdfd;
+  --surface-alt: #f1e3df;
+  --text: #2d201d;
+  --muted: #78625d;
+  --border: #e4d1cc;
+  --accent: #b06557;
+  --accent-contrast: #ffffff;
+  --accent-soft: color-mix(in srgb, #b06557 14%, transparent);
+  --announcement-bg: #2d201d;
+  --announcement-text: #faf4f2;
+  --badge-bg: #b06557;
+  --badge-text: #ffffff;
+  --hero-gradient: linear-gradient(135deg, #f1e3df 0%, #fffdfd 58%, #faf4f2 100%);
+  --font-display: "Palatino Linotype", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.10);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.02em;
+}

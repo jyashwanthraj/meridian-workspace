@@ -1,0 +1,27 @@
+/* Theme: Champagne Noir (Luxury & Dark · Dark) */
+:root {
+  --bg: #0f0e0d;
+  --surface: #181614;
+  --surface-alt: #221f1c;
+  --text: #f6f2e9;
+  --muted: #a39a8c;
+  --border: #322d27;
+  --accent: #e8d5a8;
+  --accent-contrast: #0f0e0d;
+  --accent-soft: color-mix(in srgb, #e8d5a8 14%, transparent);
+  --announcement-bg: #e8d5a8;
+  --announcement-text: #0f0e0d;
+  --badge-bg: #e8d5a8;
+  --badge-text: #0c0c0f;
+  --hero-gradient: radial-gradient(circle at 82% 20%, color-mix(in srgb, #e8d5a8 18%, transparent), transparent 55%), linear-gradient(160deg, #221f1c 0%, #0f0e0d 100%);
+  --font-display: Georgia, "Palatino Linotype", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --border-width: 1px;
+  --btn-transform: none;
+  --btn-tracking: 0.03em;
+}
